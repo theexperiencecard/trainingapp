@@ -71,7 +71,7 @@ export function ProfileQuestionnaire({ locale, onReview, activeSession, onStart,
           ) : (
             <p>{text.goalNeeded}</p>
           )}
-          {direction && <WeekPreview journal={journal} answers={answers} locale={locale} activeSession={activeSession} onStart={onStart} />}
+          {direction && <WeekPreview journal={journal} answers={answers} equipmentLabels={translations[locale]} locale={locale} activeSession={activeSession} onStart={onStart} />}
           <details>
             <summary>{text.answers}</summary>
             <dl>

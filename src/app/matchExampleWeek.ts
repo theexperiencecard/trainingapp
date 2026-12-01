@@ -3,12 +3,14 @@ import { selectPlan, type PlanCandidate, type PlanGoal, type StartingPoint } fro
 import { planProfileFromAnswers } from './profileDirection';
 import { guidedWeeks, mixedWalkMinutes, type ExampleDay, type GuidedWeek } from './guidedWeeks';
 
+export type ExampleEquipment = 'barbell' | 'dumbbells' | 'machine';
+
 type ExampleWeek = {
   description: GuidedWeek;
   setup: 'strengthSetup' | 'muscleSetup' | 'mixedSetup';
   days: readonly [ExampleDay, ExampleDay];
   walkMinutesPerDay: number;
-  equipment: string[];
+  equipment: ExampleEquipment[];
   exclusions: string[];
   familiar: string[];
   startingPoints: StartingPoint[];
@@ -39,7 +41,12 @@ function mixedWeek(goal: PlanGoal, entry: boolean): ExampleWeek {
 }
 
 export function weekPreview(answers: Readonly<Record<string, readonly string[]>>):
-  { week: ExampleWeek | null; reasons: string[] } {
+  {
+    week: ExampleWeek | null;
+    reasons: string[];
+    missingEquipment?: ExampleEquipment[];
+    time?: { planned: number; available: number };
+  } {
   const profile = planProfileFromAnswers(answers);
   const { goal, startingPoint } = profile;
   if (!goal || !startingPoint) return { week: null, reasons: [] };
@@ -60,5 +67,10 @@ export function weekPreview(answers: Readonly<Record<string, readonly string[]>>
   if (week.walkMinutesPerDay > 0 && !['aerobicRegular', 'aerobicSometimes'].includes(answers.aerobicActivity?.[0] ?? '')) {
     reasons.push('walking');
   }
-  return { week: selection.selected && !reasons.length ? week : null, reasons };
+  if (selection.selected && !reasons.length) return { week, reasons };
+  return {
+    week: null, reasons,
+    missingEquipment: week.equipment.filter(item => !profile.equipment.includes(item)),
+    time: { planned: Math.max(...week.days.map(day => day.minutes)), available: profile.maxSessionSeconds / 60 },
+  };
 }

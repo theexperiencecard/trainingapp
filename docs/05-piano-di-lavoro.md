@@ -391,3 +391,5 @@ Su GitHub Pages la pagina bianca proveniva dalla pubblicazione del ramo sorgente
 1 dicembre 2026. Primo accesso al questionario in tre passaggi (punto di partenza, tempo, attrezzi e preferenze). Ogni passaggio verifica le risposte visibili. Dal riepilogo è possibile correggere un singolo dato senza ripetere il percorso. I criteri di selezione restano quelli del documento 22.
 
 La guida apre direttamente l’elenco delle serie registrate. Dal diario si può riprendere la stessa serie o il riepilogo parziale. Chiudendo la guida si torna alla giornata selezionata se ancora visibile, al questionario negli altri casi.
+
+Per il caso F01 a casa senza attrezzi, l’esito del questionario indica quali attrezzi richiede l’esempio e confronta la sua seduta più lunga con i minuti disponibili. La prima richiesta nel documento 29 descrive il profilo da sottoporre a revisione. Copertura del pubblico ancora da misurare.

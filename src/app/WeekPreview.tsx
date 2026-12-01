@@ -3,23 +3,36 @@ import { journalText } from '../locales/journal';
 import { weekText } from '../locales/sessions';
 import type { LocalJournalState } from './journalUpdates';
 import { WalkingWeekProgress } from './WalkingWeekProgress';
-import { weekPreview } from './matchExampleWeek';
+import { weekPreview, type ExampleEquipment } from './matchExampleWeek';
 import { dayHeadingId, type SessionChoice } from './guidedWeeks';
 
 type Props = {
   answers: Record<string, string[]>;
   locale: Locale;
+  equipmentLabels: Record<ExampleEquipment, string>;
   journal: LocalJournalState;
   activeSession: SessionChoice | null;
   onStart: (day: SessionChoice) => void;
 };
 
-export function WeekPreview({ answers, locale, activeSession, onStart, journal }: Props) {
+export function WeekPreview({ answers, locale, activeSession, onStart, journal, equipmentLabels }: Props) {
   const text = weekText[locale];
   const reasonsText: Record<string, string> = text;
-  const { week, reasons } = weekPreview(answers);
+  const { week, reasons, missingEquipment, time } = weekPreview(answers);
   const openInPreview = activeSession !== null && activeSession.week === week?.description;
   const resumeLink = <a href="#week-example-heading">{text.resumeSession}</a>;
+
+  function explainReason(reason: string) {
+    if (reason === 'equipment' && missingEquipment?.length) {
+      const equipment = new Intl.ListFormat(locale).format(missingEquipment.map(item => equipmentLabels[item]));
+      return text.equipment.replace('{items}', equipment);
+    }
+    if (reason === 'duration' && time) {
+      return text.duration.replace('{planned}', Math.ceil(time.planned).toLocaleString(locale))
+        .replace('{available}', time.available.toLocaleString(locale));
+    }
+    return reasonsText[reason];
+  }
 
   function plannedSets(count: number) {
     return text[count === 1 ? 'plannedSet' : 'plannedSets'].replace('{count}', count.toLocaleString(locale));
@@ -62,7 +75,7 @@ export function WeekPreview({ answers, locale, activeSession, onStart, journal }
       ) : (
         <>
           <p>{text.uncovered}</p>
-          <ul>{reasons.map(reason => <li key={reason}>{reasonsText[reason]}</li>)}</ul>
+          <ul>{reasons.map(reason => <li key={reason}>{explainReason(reason)}</li>)}</ul>
         </>
       )}
       <p>{text.review}</p>

@@ -2,6 +2,12 @@
 
 **Stato al 18 novembre 2026.** In attesa del primo parere professionale. R2 resta aperta. L'app è destinata ad adulti autonomi che si allenano a casa o in palestra. Le cinque famiglie hanno esempi sintetici. Il parere richiesto riguarda le specifiche per l'uso autonomo nei profili indicati. Perimetro, popolazioni studiate e fonti sono consultabili per singola domanda. [Perimetro e lacune](20-perimetro-famiglie-e-passaggio-r2.md) · [Matrice delle evidenze](17-matrice-r1.md)
 
+## Primo caso da risolvere per chi inizia a casa
+
+**Riscontro sul prototipo, 1 dicembre.** Un adulto autonomo sceglie forma generale, sta iniziando, indica nessun movimento familiare, poca o nessuna attività aerobica recente, casa senza attrezzi e due giorni distanziati da 20 minuti. Il caso di ingresso oggi disponibile presume cammino abituale, manubri e macchina, e richiede circa 31 minuti. Il questionario spiega la mancata corrispondenza. Questo singolo caso riproducibile lascia aperta la frequenza del problema nella popolazione del pilot.
+
+**Parere richiesto per F01.** Per questo profilo, dopo l’esito di Q7, quali movimenti può imparare in autonomia? Quali istruzioni, alternative disponibili in casa e riscontri alla seconda seduta servono? Indicare quando i dati sono insufficienti per assegnare una scheda e come comunicarlo. Valutare anche la familiarizzazione aerobica già proposta nel documento 21. Registrare il parere con la scheda qui sotto. [Proposta F01](21-schede-candidate-r2.md) · [Caso di confronto già implementato](28-confronto-ingresso-generale-aerobico.md)
+
 ## Richiesta al revisore
 
 Valutare le righe di propria competenza. Per screening e dolore serve competenza sanitaria pertinente. Per esercizi, dosi e progressioni serve competenza nella prescrizione di esercizio per la popolazione considerata. Se una proposta va modificata, indicare cosa vedrebbe l'utente nel caso citato dopo la correzione. Distinguere un risultato della fonte, l'eventuale estrapolazione alla persona e la scelta pratica suggerita per l'app.

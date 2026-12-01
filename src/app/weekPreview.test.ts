@@ -46,3 +46,15 @@ it.each([
     expect(day.minutes).toBe(setCount === 1 ? 30.75 : 44.5);
   }
 });
+
+it('explains why the entry example does not fit a beginner at home', () => {
+  const preview = weekPreview({
+    goal: ['general'], experience: ['starting'], familiar: ['noneFamiliar'],
+    aerobicActivity: ['aerobicNone'], days: ['2'], spacing: ['canSpace'],
+    minutes: ['20'], setting: ['home'], equipment: ['bodyweight'], avoid: ['noAvoidPreference'],
+  });
+  expect(preview.week).toBeNull();
+  expect(preview.reasons).toEqual(expect.arrayContaining(['duration', 'equipment', 'walking']));
+  expect(preview.missingEquipment).toEqual(['dumbbells', 'machine']);
+  expect(preview.time).toEqual({ planned: 30.75, available: 20 });
+});

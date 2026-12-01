@@ -297,6 +297,34 @@ async function mixedRegression(page) {
   console.log('OK mixed sessions offline and weekly charts for goblet, bridge and dead bug');
 }
 
+async function beginnerAtHome(page) {
+  await page.reload();
+  const before = await snapshot(page);
+  const form = page.locator('.profile-questionnaire');
+  const field = key => form.getByLabel(profile[key], { exact: true });
+  const next = form.getByRole('button', { name: profile.next, exact: true });
+  await field('goal').selectOption('general');
+  await field('experience').selectOption('starting');
+  await field('noneFamiliar').check();
+  await field('aerobicActivity').selectOption('aerobicNone');
+  await next.click();
+  await field('days').fill('2');
+  await field('spacing').selectOption('canSpace');
+  await field('minutes').fill('20');
+  await next.click();
+  await field('setting').selectOption('home');
+  await field('bodyweight').check();
+  await field('noAvoidPreference').check();
+  await form.getByRole('button', { name: profile.review }).click();
+  const result = form.getByRole('region', { name: week.heading });
+  await expect(result).toContainText(week.uncovered);
+  await expect(result).toContainText(week.duration.replace('{planned}', '31').replace('{available}', '20'));
+  await expect(result).toContainText(week.equipment.replace('{items}', profile.dumbbells + ' e ' + profile.machine));
+  await expect(result.getByRole('button', { name: week.startSession })).toHaveCount(0);
+  assert.deepEqual(await snapshot(page), before);
+  console.log('OK beginner at home gets the equipment and time mismatch without recording a session');
+}
+
 async function verify() {
   const storageOnly = process.argv.includes('--storage');
   const prefix = !storageOnly && process.argv.includes('--pages-path') ? '/trainingapp/' : '/';
@@ -334,6 +362,7 @@ async function verify() {
     else {
       await uiRegression(page, url);
       await mixedRegression(page);
+      await beginnerAtHome(page);
     }
   } finally {
     await browser?.close();
