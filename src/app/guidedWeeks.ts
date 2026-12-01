@@ -53,11 +53,16 @@ function mixedDays(entry: boolean): readonly [ExampleDay, ExampleDay] {
   return [day, day];
 }
 
+// Only the two floor movements from case 28, using its illustrative timing assumptions.
+const homeDay: ExampleDay = {
+  minutes: 8 + 2 * 0.75 + 2,
+  blocks: [{ exercise: 'bridge', repetitions: [null] }, { exercise: 'deadBug', repetitions: [null] }],
+};
 export const mixedWalkMinutes = 10;
 const entryDays = mixedDays(true);
 const familiarDays = mixedDays(false);
 export const guidedWeeks = {
-  strengthWeek: strengthExample, muscleWeek: muscleExample, entryWeek: entryDays,
+  homeFloorWeek: [homeDay, homeDay] as const, strengthWeek: strengthExample, muscleWeek: muscleExample, entryWeek: entryDays,
   generalWeek: familiarDays, aerobicEntryWeek: entryDays, aerobicWeek: familiarDays,
 };
 export type GuidedWeek = keyof typeof guidedWeeks;

@@ -25,7 +25,7 @@ export function WeekExampleSession({ choice, budgetMinutes, allowMachine, locale
   const text = weekText[locale];
   const demo = demoText[locale];
   const { day, week } = choice;
-  const mixed = week !== 'strengthWeek' && week !== 'muscleWeek';
+  const mixed = week !== 'strengthWeek' && week !== 'muscleWeek' && week !== 'homeFloorWeek';
   const session: ExampleDay = guidedWeeks[week][day];
   const [budget] = useState(budgetMinutes);
   const steps = session.blocks.flatMap(({ exercise, repetitions, exampleKg }) =>
@@ -60,6 +60,7 @@ export function WeekExampleSession({ choice, budgetMinutes, allowMachine, locale
       <h2 id="week-example-heading" tabIndex={-1} ref={heading}>
         {current ? text[day === 0 ? 'dayA' : 'dayB'] : summaryTitle}
       </h2>
+      {week === 'homeFloorWeek' && <p>{text[day === 0 ? 'homeFirst' : 'homeSecond']}</p>}
       {mixed && <p>{text.walk.replace('{minutes}', String(mixedWalkMinutes))} <a href="#walk-entry-heading">{journalText[locale].walkLink}</a></p>}
       {current && exercise ? (
         <>

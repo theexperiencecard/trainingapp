@@ -53,3 +53,7 @@ Il 25 novembre 2026 il fondatore ha chiesto «continua siamo in astra avresti do
 ### 26 novembre 2026 · Grafici di esempio a corpo libero
 
 Per ponte glutei e dead bug il grafico del diario mostra il totale delle ripetizioni svolte al giorno e il numero di serie. Per il dead bug si conserva la convenzione per lato del caso 28. Il filtro settimanale usa le date locali già salvate.
+
+### 1 dicembre 2026 · Simulazione F01 a casa
+
+Per chi comincia a casa senza attrezzi né riferimenti, il prototipo chiede se è praticabile il lavoro a terra quando la risposta può aprire il frammento del caso 28. Mostra il limite della copertura prima di aprirlo. Entrambi i profili attendono il parere R2 per una scheda completa.

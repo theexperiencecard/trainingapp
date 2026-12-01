@@ -314,15 +314,40 @@ async function beginnerAtHome(page) {
   await next.click();
   await field('setting').selectOption('home');
   await field('bodyweight').check();
-  await field('noAvoidPreference').check();
+  await expect(field('noAvoidPreference')).toHaveCount(0);
+  await field('floorAccess').selectOption('floorNo');
   await form.getByRole('button', { name: profile.review }).click();
   const result = form.getByRole('region', { name: week.heading });
-  await expect(result).toContainText(week.uncovered);
-  await expect(result).toContainText(week.duration.replace('{planned}', '31').replace('{available}', '20'));
-  await expect(result).toContainText(week.equipment.replace('{items}', profile.dumbbells + ' e ' + profile.machine));
+  await expect(result).toContainText(week.floorUnavailable);
   await expect(result.getByRole('button', { name: week.startSession })).toHaveCount(0);
   assert.deepEqual(await snapshot(page), before);
-  console.log('OK beginner at home gets the equipment and time mismatch without recording a session');
+  await form.getByRole('button', { name: profile.edit }).click();
+  await field('floorAccess').selectOption('floorYes');
+  await form.getByRole('button', { name: profile.review }).click();
+  await expect(result).toContainText(week.homeFloorWeek);
+  await result.getByText(week.open, { exact: true }).click();
+  const session = page.locator('section[aria-labelledby="week-example-heading"]');
+  for (const [index, date] of ['2026-12-07', '2026-12-10'].entries()) {
+    await page.clock.setFixedTime(new Date(date + 'T12:00:00Z'));
+    await result.getByRole('button', { name: week.startSession }).nth(index).click();
+    for (const [exercise, reps] of [['bridge', '7'], ['deadBug', '4']]) {
+      const entry = session.locator('form');
+      if (index === 1) {
+        await expect(entry.locator('time')).toHaveAttribute('datetime', '2026-12-07');
+        await expect(entry).toContainText(reps + ' ' + labels[exercise === 'bridge' ? 'reps' : 'repsPerSide']);
+      }
+      const input = entry.getByLabel(labels[exercise === 'bridge' ? 'reps' : 'repsPerSide'], { exact: true });
+      await expect(input).toHaveValue('');
+      await input.fill(reps);
+      await entry.getByRole('button', { name: labels.add }).click();
+    }
+    await expect(session.getByRole('heading')).toHaveText(week.sessionComplete);
+    await session.getByRole('button', { name: week.closeSession }).click();
+  }
+  const after = await snapshot(page);
+  assert.equal(after.sets.length, before.sets.length + 4);
+  assert.deepEqual(after.walks, before.walks);
+  console.log('OK floor access changes coverage and the second session recalls the first by movement');
 }
 
 async function verify() {

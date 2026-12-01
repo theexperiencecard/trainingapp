@@ -51,5 +51,11 @@
   "plannedSet": "{count} planned set",
   "plannedSets": "{count} planned sets",
   "finishOpenSession": "Close the open session to choose another one.",
-  "partialSummary": "Sets saved so far"
+  "partialSummary": "Sets saved so far",
+  "homeFloorWeek": "For your general fitness goal, you can try logging the floor portion of both sessions. A complete reviewed plan for beginners at home without equipment is still missing.",
+  "homeFloorSetup": "Simulation with sample data. The estimate includes preparation and the change of movement. Walking minutes are neither scheduled nor logged automatically.",
+  "homeFirst": "Try logging sample repetitions for the bridge and repetitions per side for the dead bug. You can leave repetitions in reserve blank.",
+  "homeSecond": "You can see the last saved set for each movement. Enter a new sample result without an automatic increase.",
+  "floorNeeded": "The example depends on whether you can and want to use the floor.",
+  "floorUnavailable": "Both example movements require the floor. A reviewed alternative for your goal without floor work is still missing."
 }

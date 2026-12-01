@@ -393,3 +393,5 @@ Su GitHub Pages la pagina bianca proveniva dalla pubblicazione del ramo sorgente
 La guida apre direttamente l’elenco delle serie registrate. Dal diario si può riprendere la stessa serie o il riepilogo parziale. Chiudendo la guida si torna alla giornata selezionata se ancora visibile, al questionario negli altri casi.
 
 Per il caso F01 a casa senza attrezzi, l’esito del questionario indica quali attrezzi richiede l’esempio e confronta la sua seduta più lunga con i minuti disponibili. La prima richiesta nel documento 29 descrive il profilo da sottoporre a revisione. Copertura del pubblico ancora da misurare.
+
+Nel punto 2.2 il caso F01-Casa del 29 apre due sedute sintetiche parziali se la persona può e vuole usare il pavimento. Sono provati il passaggio dal ponte e dead bug della prima seduta ai riferimenti della seconda e il confronto con la sola disponibilità del pavimento cambiata. Il revisore deve decidere la copertura completa per entrambi i profili.

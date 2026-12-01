@@ -59,6 +59,7 @@ export function WeekPreview({ answers, locale, activeSession, onStart, journal, 
                 <section key={id} aria-labelledby={id}>
                   <h5 id={id} tabIndex={-1}>{text[dayIndex === 0 ? 'dayA' : 'dayB']} · {day.minutes.toLocaleString(locale)} min</h5>
                   <p>{plannedSets(total)}</p>
+                  {week.description === 'homeFloorWeek' && <p>{text[dayIndex === 0 ? 'homeFirst' : 'homeSecond']}</p>}
                   <ol>{day.blocks.map(block => <li key={block.exercise}>
                     <span>{text[block.exercise]}</span> · {plannedSets(block.repetitions.length)}
                   </li>)}</ol>

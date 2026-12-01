@@ -51,5 +51,11 @@
   "plannedSet": "{count} geplanter Satz",
   "plannedSets": "{count} geplante Sätze",
   "finishOpenSession": "Schließe die offene Einheit, um eine andere zu wählen.",
-  "partialSummary": "Übersicht der gespeicherten Sätze"
+  "partialSummary": "Übersicht der gespeicherten Sätze",
+  "homeFloorWeek": "Für dein Ziel allgemeine Fitness kannst du den Bodenteil beider Einheiten im Tagebuch ausprobieren. Ein vollständiger geprüfter Plan für den Einstieg zu Hause ohne Geräte fehlt noch.",
+  "homeFloorSetup": "Simulation mit Beispieldaten. Die Schätzung umfasst Vorbereitung und Übungswechsel. Gehminuten werden weder eingeplant noch automatisch eingetragen.",
+  "homeFirst": "Trage fiktive Wiederholungen für die Beckenbrücke und Wiederholungen pro Seite für den Dead Bug ein. Die Wiederholungsreserve darf offenbleiben.",
+  "homeSecond": "Du siehst den letzten gespeicherten Satz je Übung. Trage ein neues Beispielergebnis ein. Es gibt keine automatische Steigerung.",
+  "floorNeeded": "Für das Beispiel ist entscheidend, ob du auf dem Boden trainieren kannst und möchtest.",
+  "floorUnavailable": "Beide Beispielübungen erfordern den Boden. Für dein Ziel fehlt eine geprüfte Alternative ohne Bodenübungen."
 }

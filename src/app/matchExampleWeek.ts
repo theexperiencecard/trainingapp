@@ -7,7 +7,7 @@ export type ExampleEquipment = 'barbell' | 'dumbbells' | 'machine';
 
 type ExampleWeek = {
   description: GuidedWeek;
-  setup: 'strengthSetup' | 'muscleSetup' | 'mixedSetup';
+  setup: 'strengthSetup' | 'muscleSetup' | 'mixedSetup' | 'homeFloorSetup';
   days: readonly [ExampleDay, ExampleDay];
   walkMinutesPerDay: number;
   equipment: ExampleEquipment[];
@@ -40,6 +40,19 @@ function mixedWeek(goal: PlanGoal, entry: boolean): ExampleWeek {
   };
 }
 
+const homeFloor: ExampleWeek = {
+  description: 'homeFloorWeek', setup: 'homeFloorSetup', days: guidedWeeks.homeFloorWeek,
+  walkMinutesPerDay: 0, equipment: [], exclusions: [], familiar: [], startingPoints: ['learn'],
+};
+
+type Answers = Readonly<Record<string, readonly string[]>>;
+
+export function isHomeEntry(answers: Answers) {
+  return answers.goal?.[0] === 'general' && answers.experience?.[0] === 'starting' &&
+    answers.setting?.[0] === 'home' && answers.equipment?.[0] === 'bodyweight' &&
+    answers.familiar?.[0] === 'noneFamiliar' && answers.aerobicActivity?.[0] === 'aerobicNone';
+}
+
 export function weekPreview(answers: Readonly<Record<string, readonly string[]>>):
   {
     week: ExampleWeek | null;
@@ -51,7 +64,7 @@ export function weekPreview(answers: Readonly<Record<string, readonly string[]>>
   const { goal, startingPoint } = profile;
   if (!goal || !startingPoint) return { week: null, reasons: [] };
   const entry = startingPoint === 'learn' || startingPoint === 'resume';
-  const week = goal === 'strength' ? strength : goal === 'muscle' ? muscle : mixedWeek(goal, entry);
+  const week = isHomeEntry(answers) ? homeFloor : goal === 'strength' ? strength : goal === 'muscle' ? muscle : mixedWeek(goal, entry);
   if (week.focuses && !profile.focus) return { week: null, reasons: ['incomplete'] };
   const candidate: PlanCandidate = {
     id: week.description, kind: 'example', goal, startingPoints: week.startingPoints,
@@ -66,6 +79,9 @@ export function weekPreview(answers: Readonly<Record<string, readonly string[]>>
   }
   if (week.walkMinutesPerDay > 0 && !['aerobicRegular', 'aerobicSometimes'].includes(answers.aerobicActivity?.[0] ?? '')) {
     reasons.push('walking');
+  }
+  if (week === homeFloor && selection.selected && answers.floorAccess?.[0] !== 'floorYes') {
+    reasons.push(answers.floorAccess?.length ? 'floorUnavailable' : 'floorNeeded');
   }
   if (selection.selected && !reasons.length) return { week, reasons };
   return {

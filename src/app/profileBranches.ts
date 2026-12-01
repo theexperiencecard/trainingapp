@@ -1,3 +1,4 @@
+import { isHomeEntry, weekPreview } from './matchExampleWeek';
 import questions from './profileQuestions.json';
 
 type ProfileAnswers = Record<string, string[]>;
@@ -6,6 +7,9 @@ export function visibleProfileQuestions(answers: ProfileAnswers) {
   const goal = answers.goal?.[0];
   const days = Number(answers.days?.[0]);
   return questions.filter(({ branch }) => {
+    if (branch === 'pressPreferences') return !isHomeEntry(answers);
+    if (branch === 'homeFloor') return isHomeEntry(answers) &&
+      weekPreview({ ...answers, floorAccess: ['floorYes'] }).week !== null;
     if (branch === 'strengthGoal') return goal === 'strength';
     if (branch === 'muscleGoal') return goal === 'muscle';
     if (branch === 'aerobicGoal') return goal === 'aerobic' || goal === 'general';

@@ -10,5 +10,6 @@
   {"id":"minutes","step":2,"kind":"integer","min":1,"max":1440},
   {"id":"setting","step":3,"kind":"choice","options":["home","gym","bothLocations"]},
   {"id":"equipment","step":3,"kind":"multiple","options":["dumbbells","barbell","machine","bands","bodyweight"],"exclusive":"bodyweight"},
-  {"id":"avoid","step":3,"kind":"multiple","options":["avoidBench","avoidSquat","avoidMachinePress","noAvoidPreference"],"exclusive":"noAvoidPreference"}
+  {"id":"floorAccess","step":3,"kind":"choice","options":["floorYes","floorNo","floorUnsure"],"branch":"homeFloor"},
+  {"id":"avoid","branch":"pressPreferences","step":3,"kind":"multiple","options":["avoidBench","avoidSquat","avoidMachinePress","noAvoidPreference"],"exclusive":"noAvoidPreference"}
 ]

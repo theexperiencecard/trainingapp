@@ -47,14 +47,38 @@ it.each([
   }
 });
 
-it('explains why the entry example does not fit a beginner at home', () => {
+it('explains missing equipment and time for the gym example', () => {
   const preview = weekPreview({
     goal: ['general'], experience: ['starting'], familiar: ['noneFamiliar'],
     aerobicActivity: ['aerobicNone'], days: ['2'], spacing: ['canSpace'],
-    minutes: ['20'], setting: ['home'], equipment: ['bodyweight'], avoid: ['noAvoidPreference'],
+    minutes: ['20'], setting: ['gym'], equipment: ['bodyweight'], avoid: ['noAvoidPreference'],
   });
   expect(preview.week).toBeNull();
   expect(preview.reasons).toEqual(expect.arrayContaining(['duration', 'equipment', 'walking']));
   expect(preview.missingEquipment).toEqual(['dumbbells', 'machine']);
   expect(preview.time).toEqual({ planned: 30.75, available: 20 });
+});
+
+const home = {
+  goal: ['general'], experience: ['starting'], familiar: ['noneFamiliar'],
+  aerobicActivity: ['aerobicNone'], days: ['2'], spacing: ['canSpace'],
+  minutes: ['20'], setting: ['home'], equipment: ['bodyweight'],
+};
+
+it('opens only the documented floor fragment when floor access is confirmed', () => {
+  const { week } = weekPreview({ ...home, floorAccess: ['floorYes'] });
+  expect(week?.description).toBe('homeFloorWeek');
+  expect(week?.walkMinutesPerDay).toBe(0);
+  for (const day of week!.days) {
+    expect(day.minutes).toBe(11.5);
+    expect(day.blocks).toEqual([
+      { exercise: 'bridge', repetitions: [null] }, { exercise: 'deadBug', repetitions: [null] },
+    ]);
+  }
+  for (const floorAccess of ['floorNo', 'floorUnsure']) {
+    expect(weekPreview({ ...home, floorAccess: [floorAccess] })).toMatchObject({ week: null, reasons: ['floorUnavailable'] });
+  }
+  for (const change of [{ minutes: ['11'] }, { spacing: ['consecutiveOnly'] }, { days: ['1'] }]) {
+    expect(weekPreview({ ...home, floorAccess: ['floorYes'], ...change }).week).toBeNull();
+  }
 });

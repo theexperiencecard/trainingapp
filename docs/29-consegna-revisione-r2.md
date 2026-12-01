@@ -8,6 +8,19 @@
 
 **Parere richiesto per F01.** Per questo profilo, dopo l’esito di Q7, quali movimenti può imparare in autonomia? Quali istruzioni, alternative disponibili in casa e riscontri alla seconda seduta servono? Indicare quando i dati sono insufficienti per assegnare una scheda e come comunicarlo. Valutare anche la familiarizzazione aerobica già proposta nel documento 21. Registrare il parere con la scheda qui sotto. [Proposta F01](21-schede-candidate-r2.md) · [Caso di confronto già implementato](28-confronto-ingresso-generale-aerobico.md)
 
+### Decisione F01-Casa per il revisore
+
+Caso A. Obiettivo generale, ingresso, nessun gesto o cammino di riferimento, casa senza attrezzi, due finestre distanziate da 20 minuti. La persona conferma che può e vuole lavorare a terra. Nel prototipo può simulare la registrazione dei soli due gesti a terra del caso 28. Caso B. Cambia solo la risposta sul pavimento. Entrambi i gesti diventano indisponibili e il questionario espone la lacuna. Una risposta incerta sospende la stessa scelta.
+
+| Base della decisione | Risultato da esaminare |
+| --- | --- |
+| Evidenza verificata in R1 | S01 e I06 sostengono un ingresso graduale commisurato al punto di partenza. I06 pp. 62–63, 90 illustra il cammino breve. La trasferibilità al singolo gesto domestico e alla combinazione qui proposta resta aperta. [Dosi e riferimenti](21-schede-candidate-r2.md) |
+| Scelta di prodotto per la simulazione | A mostra una serie fittizia di ponte e una di dead bug per lato. Stima di 11,5 minuti in ciascuna finestra applicando le ipotesi del caso 28 (8 min di preparazione, 2 × 45 s, un cambio di 2 min). I campi delle ripetizioni sono vuoti. Nella seconda seduta si ritrovano data, ripetizioni e margine eventualmente sconosciuto per lo stesso gesto. Nessun incremento o cammino precaricato. B non apre sedute. |
+| Decisione professionale aperta | Dopo Q7, approvare, correggere o respingere l’uso autonomo dei due gesti, precisando istruzioni e criteri per interrompere, ripetere o rivalutare alla seconda seduta anche con margine sconosciuto. Indicare le varianti praticabili per ginocchio, spinta e tirata entro i 20 minuti, o confermare la lacuna. Per B indicare un’alternativa senza pavimento con istruzioni, oppure confermare il rinvio. |
+| Componente aerobica aperta | Valutare se chiedere la praticabilità del cammino e, solo se confermata dopo Q7, se la proposta del 21 di 5 minuti facili in due finestre è applicabile. Nel caso 28, 3 minuti effettivi restano 3. Specificare quale riscontro alla seconda seduta cambia la scelta. |
+
+Inviare un esito distinto per A e B tramite il modulo sotto, con popolazione, fonte, limiti e modifica verificabile. Finché manca l’approvazione, entrambi restano fuori dal numeratore delle schede complete verificate. Nel pilot contare i profili ordinari che ricevono una scheda verificata compatibile sul totale dei profili ordinari valutati e registrare il motivo dei casi scoperti. L’80% resta un obiettivo.
+
 ## Richiesta al revisore
 
 Valutare le righe di propria competenza. Per screening e dolore serve competenza sanitaria pertinente. Per esercizi, dosi e progressioni serve competenza nella prescrizione di esercizio per la popolazione considerata. Se una proposta va modificata, indicare cosa vedrebbe l'utente nel caso citato dopo la correzione. Distinguere un risultato della fonte, l'eventuale estrapolazione alla persona e la scelta pratica suggerita per l'app.
