@@ -233,12 +233,22 @@ async function verify() {
     console.log('OK guided workout, timer, equipment change, write retry and persisted history');
 
     const profileForm = page.locator('.profile-questionnaire');
+    const advanceProfile = button(profileForm, profileLabels.next);
+    await advanceProfile.click();
+    await expect(field(profileForm, profileLabels.goal)).toBeFocused();
+    await expect(field(profileForm, profileLabels.days)).toHaveCount(0);
     await field(profileForm, profileLabels.goal).selectOption('muscle');
     await field(profileForm, profileLabels.muscleFocus).selectOption('chestFocus');
     await field(profileForm, profileLabels.experience).selectOption('starting');
     await field(profileForm, profileLabels.noneFamiliar).check();
+    await advanceProfile.click();
+    await expect(profileForm.getByRole('heading', { name: new RegExp(profileLabels.step2) })).toBeFocused();
+    await button(profileForm, profileLabels.back).click();
+    await expect(field(profileForm, profileLabels.muscleFocus)).toHaveValue('chestFocus');
+    await advanceProfile.click();
     await field(profileForm, profileLabels.days).fill('1');
     await field(profileForm, profileLabels.minutes).fill('5');
+    await advanceProfile.click();
     await field(profileForm, profileLabels.setting).selectOption('gym');
     await field(profileForm, profileLabels.machine).check();
     const movementsToAvoid = profileForm.getByRole('group', { name: profileLabels.avoid, exact: true });

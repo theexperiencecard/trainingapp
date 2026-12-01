@@ -81,3 +81,12 @@ a { color: var(--accent); }
   width: fit-content;
   color: var(--accent);
 }
+
+.questionnaire-step { margin-block: 1.25rem 1rem; }
+.questionnaire-step span {
+  display: block;
+  margin-block-end: 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}

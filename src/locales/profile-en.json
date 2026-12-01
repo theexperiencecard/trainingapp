@@ -1,6 +1,6 @@
 {
   "heading": "Training questionnaire",
-  "intro": "Enter your preferences and review your answers. In this version, your answers stay on this page until you reload it. Personalised plans are still in development.",
+  "intro": "Tell us about your training to see if a sample week fits your answers. Reloading the page starts the questionnaire over.",
   "goal": "What is your main goal?",
   "general": "General fitness",
   "strength": "Build strength",
@@ -71,5 +71,11 @@
   "backFocus": "Back",
   "noSpecificFocus": "No specific priority",
   "otherFocus": "I have another priority",
-  "answers": "Review all answers"
+  "answers": "Review all answers",
+  "step1": "Your starting point",
+  "step2": "Time to train",
+  "step3": "Equipment and preferences",
+  "stepProgress": "Step {step} of 3",
+  "back": "Back",
+  "next": "Continue"
 }

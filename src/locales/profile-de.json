@@ -1,6 +1,6 @@
 {
   "heading": "Fragebogen zum Training",
-  "intro": "Gib deine Trainingswünsche an und sieh dir die Zusammenfassung an. In dieser Version bleiben die Antworten bis zum Neuladen auf dieser Seite. Der persönliche Trainingsplan ist noch in Arbeit.",
+  "intro": "Erzähl uns von deinem Training. Anschließend siehst du, ob eine Beispielwoche zu deinen Antworten passt. Wenn du die Seite neu lädst, beginnt der Fragebogen von vorn.",
   "goal": "Was ist dein wichtigstes Ziel?",
   "general": "Allgemeine Fitness",
   "strength": "Kraft steigern",
@@ -71,5 +71,11 @@
   "backFocus": "Rücken",
   "noSpecificFocus": "Kein besonderer Schwerpunkt",
   "otherFocus": "Ich habe einen anderen Schwerpunkt",
-  "answers": "Alle Antworten ansehen"
+  "answers": "Alle Antworten ansehen",
+  "step1": "Dein Ausgangspunkt",
+  "step2": "Deine Trainingszeit",
+  "step3": "Ausrüstung und Vorlieben",
+  "stepProgress": "Schritt {step} von 3",
+  "back": "Zurück",
+  "next": "Weiter"
 }

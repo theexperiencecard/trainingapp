@@ -25,9 +25,13 @@ export function ProfileQuestionnaire({ locale, onReview, activeSession, onStart,
   const text: Record<string, string> = translations[locale];
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [reviewing, setReviewing] = useState(false);
+  const [step, setStep] = useState(1);
+  const [editing, setEditing] = useState(false);
   const direction = reviewing ? profileDirection(answers) : null;
   const comparison = reviewing ? pressComparison(answers) : null;
   const questions = visibleProfileQuestions(answers);
+  const shown = editing ? questions : questions.filter(question => question.step === step);
+  const stepHeading = useRef<HTMLHeadingElement>(null);
   const fieldPrefix = useId();
   const form = useRef<HTMLFormElement>(null);
   const summary = useRef<HTMLHeadingElement>(null);
@@ -36,8 +40,9 @@ export function ProfileQuestionnaire({ locale, onReview, activeSession, onStart,
   useEffect(() => {
     if (!moved.current) return;
     if (reviewing) summary.current?.focus();
+    else if (!editing) stepHeading.current?.focus();
     else form.current?.querySelector<HTMLElement>('select, input')?.focus();
-  }, [reviewing]);
+  }, [editing, reviewing, step]);
 
   function setAnswer(id: string, values: string[]) {
     setAnswers((current) => updateProfileAnswer(current, id, values));
@@ -53,7 +58,7 @@ export function ProfileQuestionnaire({ locale, onReview, activeSession, onStart,
   return (
     <details className="session-demo profile-questionnaire" open>
       <summary id="profile-start">{text.heading}</summary>
-      <p>{text.intro}</p>
+      {!reviewing && !editing && step === 1 && <p>{text.intro}</p>}
       {reviewing ? (
         <>
           <h3 tabIndex={-1} ref={summary}>{text.result}</h3>
@@ -96,16 +101,24 @@ export function ProfileQuestionnaire({ locale, onReview, activeSession, onStart,
               )}
             </details>
           )}
-          <button type="button" onClick={() => setReviewing(false)}>{text.edit}</button>
+          <button type="button" onClick={() => { setEditing(true); setReviewing(false); }}>{text.edit}</button>
         </>
       ) : (
         <form ref={form} onSubmit={(event) => {
           event.preventDefault();
           moved.current = true;
+          if (!editing && step < 3) {
+            setStep(step + 1);
+            return;
+          }
           setReviewing(true);
           onReview(planProfileFromAnswers(answers));
         }}>
-          {questions.map((question) => {
+          {!editing && <h3 ref={stepHeading} tabIndex={-1} className="questionnaire-step">
+            <span>{text.stepProgress?.replace('{step}', String(step))}</span>
+            {text['step' + step]}
+          </h3>}
+          {shown.map((question) => {
             const values = answers[question.id] ?? [];
             if (question.kind === 'multiple') {
               return (
@@ -138,7 +151,10 @@ export function ProfileQuestionnaire({ locale, onReview, activeSession, onStart,
               </div>
             );
           })}
-          <button type="submit">{text.review}</button>
+          <div className="demo-actions">
+            {!editing && step > 1 && <button className="demo-secondary" type="button" onClick={() => setStep(step - 1)}>{text.back}</button>}
+            <button type="submit">{editing || step === 3 ? text.review : text.next}</button>
+          </div>
         </form>
       )}
     </details>

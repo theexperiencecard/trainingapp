@@ -1,6 +1,6 @@
 {
   "heading": "Questionario di allenamento",
-  "intro": "Compila le tue preferenze e rivedi il riepilogo. In questa versione le risposte restano nella pagina fino alla ricarica e la scheda personalizzata è ancora in preparazione.",
+  "intro": "Raccontaci come ti alleni e vedrai se c’è una settimana di esempio adatta alle tue risposte. Se ricarichi la pagina, dovrai ricominciare il questionario.",
   "goal": "Qual è il tuo obiettivo principale?",
   "general": "Forma fisica generale",
   "strength": "Aumentare la forza",
@@ -71,5 +71,11 @@
   "backFocus": "Schiena",
   "noSpecificFocus": "Nessuna priorità specifica",
   "otherFocus": "Ho un’altra priorità",
-  "answers": "Rivedi tutte le risposte"
+  "answers": "Rivedi tutte le risposte",
+  "step1": "Da dove parti",
+  "step2": "Il tempo che hai",
+  "step3": "Attrezzi e preferenze",
+  "stepProgress": "Passaggio {step} di 3",
+  "back": "Indietro",
+  "next": "Continua"
 }

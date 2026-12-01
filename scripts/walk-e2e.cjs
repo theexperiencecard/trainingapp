@@ -116,9 +116,11 @@ async function openPlannedWalk(page, goal = 'general', experience = 'returning')
   }
   await field('walk').check();
   await field('aerobicActivity').selectOption('aerobicRegular');
+  await form.getByRole('button', { name: profile.next }).click();
   await field('days').fill('2');
   await field('spacing').selectOption('canSpace');
   await field('minutes').fill('45');
+  await form.getByRole('button', { name: profile.next }).click();
   await field('setting').selectOption('gym');
   await field('machine').check();
   await field('dumbbells').check();
