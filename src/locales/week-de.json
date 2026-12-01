@@ -37,11 +37,11 @@
   "guidedNotice": "Simulation mit fiktiven Daten",
   "setProgress": "Satz {current} von {total}",
   "sessionComplete": "Beispieleinheit abgeschlossen",
-  "closeSession": "Zurück zum Fragebogen",
+  "closeSession": "Einheit schließen",
   "overBudget": "Die Schätzung überschreitet deine verfügbaren {minutes} Minuten.",
   "omitCable": "Den letzten Satz am Kabelzug für diese Einheit auslassen",
   "shortSummary": "Du hast sieben von acht Sätzen erfasst und den letzten Satz am Kabelzug ausgelassen.",
-  "endEarly": "Mit den gespeicherten Sätzen abschließen",
+  "endEarly": "Zwischenstand ansehen",
   "savedProgress": "In dieser Einheit erfasste Sätze: {count} von {total}",
   "setCount": "Absolvierte Sätze: {count}",
   "walkComparison": "Vergleichswoche für das Gehen",
@@ -50,5 +50,6 @@
   "musclePartComplete": "Kraftteil der Beispieleinheit beendet",
   "plannedSet": "{count} geplanter Satz",
   "plannedSets": "{count} geplante Sätze",
-  "finishOpenSession": "Schließe die offene Einheit, um eine andere zu wählen."
+  "finishOpenSession": "Schließe die offene Einheit, um eine andere zu wählen.",
+  "partialSummary": "Übersicht der gespeicherten Sätze"
 }

@@ -62,3 +62,7 @@ export const guidedWeeks = {
 };
 export type GuidedWeek = keyof typeof guidedWeeks;
 export type SessionChoice = { week: GuidedWeek; day: ExampleDayIndex };
+
+export function dayHeadingId({ week, day }: SessionChoice) {
+  return `example-${week}-day-${day}`;
+}

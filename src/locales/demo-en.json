@@ -23,7 +23,7 @@
   "plan": "Two bench press sets. After the first you can use the timer or choose chest press M1 for the second set.",
   "start": "Start sample workout",
   "openTimer": "Open the rest timer",
-  "openJournal": "Go to the journal",
+  "openJournal": "View recorded sets",
   "retry": "Retry saving",
   "saveError": "The save could not be confirmed. Retry to continue.",
   "machineMovement": "The chest press keeps a pushing exercise for the chest. The machine guides the path. With a barbell, you control the path and stabilise the load yourself.",

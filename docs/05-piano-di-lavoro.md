@@ -389,3 +389,5 @@ Nel punto 5.4 i collegamenti del flusso e le selezioni a casella hanno aree tocc
 Su GitHub Pages la pagina bianca proveniva dalla pubblicazione del ramo sorgente. La build Vite usa percorsi relativi e la pubblicazione manuale da GitHub Actions carica la sola cartella compilata. La prova Chromium sotto /trainingapp/ verifica l’apertura e la riapertura offline.
 
 1 dicembre 2026. Primo accesso al questionario in tre passaggi (punto di partenza, tempo, attrezzi e preferenze). Ogni passaggio verifica le risposte visibili. Dal riepilogo è possibile correggere un singolo dato senza ripetere il percorso. I criteri di selezione restano quelli del documento 22.
+
+La guida apre direttamente l’elenco delle serie registrate. Dal diario si può riprendere la stessa serie o il riepilogo parziale. Chiudendo la guida si torna alla giornata selezionata se ancora visibile, al questionario negli altri casi.

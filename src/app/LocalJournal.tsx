@@ -8,6 +8,8 @@ import { JournalChart } from './JournalChart';
 import './localJournal.css';
 import { SetMeasurements } from './SetMeasurements';
 import { mondayOfWeek } from '../core/journalWeek';
+import { weekText } from '../locales/sessions';
+import type { SessionChoice } from './guidedWeeks';
 import { journalText } from '../locales/journal';
 import {
   addSet, editSet, JournalConflict, listSets, setStatus, type Exercise, type JournalSet, type SetStatus,
@@ -28,7 +30,9 @@ function startEdit(base: JournalSet, field: Field, locale: Locale): Editor {
   return { base, field, value: draft };
 }
 
-export function LocalJournal({ locale, journal }: { locale: Locale; journal: LocalJournalState }) {
+type Props = { locale: Locale; journal: LocalJournalState; activeSession: SessionChoice | null };
+
+export function LocalJournal({ locale, journal, activeSession }: Props) {
   const { sets, walks, readFailure, refresh, announceWrite } = journal;
   const text = journalText[locale];
   const [selectedWeek, setSelectedWeek] = useState('');
@@ -149,6 +153,8 @@ export function LocalJournal({ locale, journal }: { locale: Locale; journal: Loc
   const numberFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 12 });
   const dayFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
 
+  const sessionLink = activeSession && <a href="#week-example-heading">{weekText[locale].resumeSession} · {weekText[locale][activeSession.day === 0 ? 'dayA' : 'dayB']}</a>;
+
   return (
     <section className="session-demo local-journal" aria-labelledby="local-journal-heading">
       <h2 id="local-journal-heading" tabIndex={-1}>{text.heading}</h2>
@@ -181,6 +187,7 @@ export function LocalJournal({ locale, journal }: { locale: Locale; journal: Loc
           setSelectedWeek(week => week ? mondayOfWeek(day) : '');
           await announceWrite();
         }} />
+      {sessionLink && <p>{sessionLink}</p>}
       {readFailure && <div role="alert"><p>{text[readFailure]}</p>
         <button type="button" onClick={() => void refresh()}>{text.retryRead}</button></div>}
       {message && <p id="journal-message" role={message === 'saved' ? 'status' : 'alert'}>{text[message]}</p>}
@@ -194,7 +201,8 @@ export function LocalJournal({ locale, journal }: { locale: Locale; journal: Loc
       </label>}
       <WalkingHistory walks={visibleWalks} locale={locale} />
       {visibleRows.length > 0 && <JournalChart rows={visibleRows} locale={locale} />}
-      <h3 className="demo-history">{text.history}</h3>
+      <h3 className="demo-history" id="journal-history-heading" tabIndex={-1}>{text.history}</h3>
+      {sessionLink && <p>{sessionLink}</p>}
       {sets === null && !readFailure && <p role="status">{text.loading}</p>}
       {sets?.length === 0 && walks?.length === 0 && <p>{text.empty}</p>}
       {[...grouped.keys()].sort().reverse().map(day => (

@@ -37,11 +37,11 @@
   "guidedNotice": "Simulation with fictional data",
   "setProgress": "Set {current} of {total}",
   "sessionComplete": "Example session complete",
-  "closeSession": "Back to the questionnaire",
+  "closeSession": "Close session",
   "overBudget": "The estimate exceeds your available {minutes} minutes.",
   "omitCable": "Leave out the last cable set for this session",
   "shortSummary": "You recorded seven of eight sets and left out the final cable set.",
-  "endEarly": "Finish with the saved sets",
+  "endEarly": "View progress so far",
   "savedProgress": "Sets recorded in this session: {count} of {total}",
   "setCount": "Completed sets: {count}",
   "walkComparison": "Comparison week for walking",
@@ -50,5 +50,6 @@
   "musclePartComplete": "Example strength work finished",
   "plannedSet": "{count} planned set",
   "plannedSets": "{count} planned sets",
-  "finishOpenSession": "Close the open session to choose another one."
+  "finishOpenSession": "Close the open session to choose another one.",
+  "partialSummary": "Sets saved so far"
 }

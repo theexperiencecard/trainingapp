@@ -171,7 +171,7 @@ export function SessionDemo({ locale, profile, journal }: { locale: Locale; prof
           </div>
           {complete && (
             <div className="demo-actions">
-              <a href="#local-journal-heading">{text.openJournal}</a>
+              <a href="#journal-history-heading">{text.openJournal}</a>
               {!firstAvailable ? <p>{noExample}</p> : fitsBudget ? (
                 <button className="demo-secondary" type="button" onClick={restart}>{text.restart}</button>
               ) : <p role="status">{timeConflict}</p>}

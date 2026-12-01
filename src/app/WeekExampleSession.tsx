@@ -49,6 +49,8 @@ export function WeekExampleSession({ choice, budgetMinutes, allowMachine, locale
   const exercise = canSwitch && useMachine ? 'machine' : current?.exercise;
   const heading = useRef<HTMLHeadingElement>(null);
 
+  const summaryTitle = endedEarly ? text.partialSummary : mixed ? text.musclePartComplete : text.sessionComplete;
+
   useEffect(() => {
     heading.current?.focus();
   }, [count, endedEarly]);
@@ -56,7 +58,7 @@ export function WeekExampleSession({ choice, budgetMinutes, allowMachine, locale
   return (
     <section className="session-demo" aria-labelledby="week-example-heading">
       <h2 id="week-example-heading" tabIndex={-1} ref={heading}>
-        {current ? text[day === 0 ? 'dayA' : 'dayB'] : (mixed ? text.musclePartComplete : text.sessionComplete)}
+        {current ? text[day === 0 ? 'dayA' : 'dayB'] : summaryTitle}
       </h2>
       {mixed && <p>{text.walk.replace('{minutes}', String(mixedWalkMinutes))} <a href="#walk-entry-heading">{journalText[locale].walkLink}</a></p>}
       {current && exercise ? (
@@ -104,7 +106,7 @@ export function WeekExampleSession({ choice, budgetMinutes, allowMachine, locale
             </div>;
           })}</dl>}
         {endedEarly && <button type="button" onClick={() => setEndedEarly(false)}>{text.resumeSession}</button>}
-        <p><a href="#local-journal-heading">{demo.openJournal}</a></p>
+        <p><a href="#journal-history-heading">{demo.openJournal}</a></p>
       </>}
       <button className="demo-secondary" type="button" disabled={saving || failed} onClick={current && count ? () => setEndedEarly(true) : onClose}>
         {current && count ? text.endEarly : text.closeSession}</button>

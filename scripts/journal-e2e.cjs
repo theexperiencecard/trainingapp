@@ -222,7 +222,7 @@ async function verify() {
     await saveEdit(second);
     await expect(guided).toContainText('262,5 kg');
     await guided.getByRole('link', { name: demo.openJournal }).click();
-    await expect(page.locator('#local-journal-heading')).toBeFocused();
+    await expect(page.locator('#journal-history-heading')).toBeFocused();
     await expect(history(page)).toHaveCount(5);
     await page.reload();
     await expect(history(page)).toHaveCount(5);
@@ -330,6 +330,7 @@ async function verify() {
     await expect(activeSession).toContainText('26,5 min');
     await button(activeSession, weekLabels.closeSession).click();
     await expect(activeSession).toHaveCount(0);
+    await expect(week.getByRole('heading', { name: new RegExp(weekLabels.dayB) })).toBeFocused();
     await startSession.nth(0).click();
     await expect(startSession).toHaveCount(0);
 
@@ -352,7 +353,7 @@ async function verify() {
     }
     await expect(activeSession.getByRole('heading')).toHaveText(weekLabels.sessionComplete);
     await activeSession.getByRole('link', { name: demo.openJournal }).click();
-    await expect(page.locator('#local-journal-heading')).toBeFocused();
+    await expect(page.locator('#journal-history-heading')).toBeFocused();
     await button(activeSession, weekLabels.closeSession).click();
     await button(profileForm, profileLabels.edit).click();
     await field(profileForm, profileLabels.goal).selectOption('muscle');
@@ -364,6 +365,12 @@ async function verify() {
     for (let index = 0; index < 7; index++) {
       if (index === 1) {
         await button(activeSession, weekLabels.endEarly).click();
+        await expect(activeSession.getByRole('heading')).toHaveText(weekLabels.partialSummary);
+        await activeSession.getByRole('link', { name: demo.openJournal }).click();
+        const journalHeading = page.locator('#journal-history-heading');
+        await expect(journalHeading).toBeFocused();
+        await journalHeading.locator('+ p').getByRole('link', { name: new RegExp(weekLabels.resumeSession) }).click();
+        await expect(activeSession.getByRole('heading')).toBeFocused();
         await expect(activeSession).toContainText(weekLabels.savedProgress.replace('{count}', '1').replace('{total}', '8'));
         await expect(activeSession).toContainText('480 kg');
         await button(activeSession, weekLabels.resumeSession).click();

@@ -8,7 +8,7 @@ import type { PlanProfile } from '../core/planSelection';
 import { ProfileQuestionnaire } from './ProfileQuestionnaire';
 import { SessionDemo } from './SessionDemo';
 import { WeekExampleSession } from './WeekExampleSession';
-import type { SessionChoice } from './guidedWeeks';
+import { dayHeadingId, type SessionChoice } from './guidedWeeks';
 import { WorkoutTimer, WorkoutTimerProvider } from './WorkoutTimer';
 
 type AppProps = { locale?: Locale; offlineStatus?: OfflineStatus | undefined };
@@ -49,14 +49,16 @@ export function App({ locale = 'it', offlineStatus }: AppProps) {
           locale={language} journal={journal}
           onClose={() => {
             setSessionChoice(null);
-            document.getElementById('profile-start')?.focus();
+            const dayHeading = document.getElementById(dayHeadingId(sessionChoice));
+            if (dayHeading && !dayHeading.closest('details:not([open])')) dayHeading.focus();
+            else document.getElementById('profile-start')?.focus();
           }} />}
         <details className="example-panel">
           <summary>{text.example}</summary>
           <SessionDemo locale={language} profile={profile} journal={journal} />
         </details>
         <WorkoutTimer locale={language} />
-        <LocalJournal locale={language} journal={journal} />
+        <LocalJournal locale={language} journal={journal} activeSession={sessionChoice} />
         <LegacyJournal locale={language} />
         {offlineStatus && (
           <p role="status">{offlineStatus === 'ready' ? text.offlineReady : text.offlineUnavailable}</p>
