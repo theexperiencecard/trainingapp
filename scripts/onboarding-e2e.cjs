@@ -86,8 +86,33 @@ async function verify() {
     await expect(second.getByText(w.row, { exact: true })).toBeVisible();
     await expect(second).toContainText(w.baseDuration.replace('{minutes}', '28,5'));
     if (process.env.PLAN_SCREENSHOT_PATH) await gym.screenshot({path: process.env.PLAN_SCREENSHOT_PATH, fullPage: true});
+    const edit = () => gym.getByRole('button', { name: t.edit, exact: true }).click();
+    const keepAnswers = async count => {
+      for (let question = 0; question < count; question++) await advance();
+    };
+    await edit();
+    await keepAnswers(6);
+    await gym.getByRole('spinbutton').fill('35');
+    await advance();
+    await keepAnswers(3);
+    await expect(gym.locator('.profile-metrics dd')).toHaveText(['2', '35', t.gym]);
+    await expect(second.getByText(w.machine, { exact: true })).toBeVisible();
+
     await second.getByText(w.changeExercise, { exact: true }).click();
     await second.getByRole('button', { name: w.restoreBench, exact: true }).click();
+    await expect(second.getByText(w.bench, { exact: true })).toBeVisible();
+    await second.getByText(w.changeExercise, { exact: true }).click();
+    await second.getByRole('button', { name: w.applyMachine, exact: true }).click();
+    await edit();
+    await keepAnswers(9);
+    await select('avoidMachinePress');
+    await expect(second.getByText(w.bench, { exact: true })).toBeVisible();
+    await expect(gym.getByText(w.changeExercise, { exact: true })).toHaveCount(0);
+
+    await edit();
+    await keepAnswers(9);
+    await select('noAvoidPreference');
+    await expect(second.getByText(w.changeExercise, { exact: true })).toBeVisible();
     await expect(second.getByText(w.bench, { exact: true })).toBeVisible();
     await gym.close();
     assert.deepEqual(errors, []);

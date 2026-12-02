@@ -20,6 +20,7 @@ export function App(props: Props) {
 function TrainingSpace({ locale }: { locale: Locale }) {
   const [language, setLanguage] = useState(locale);
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
+  const [confirmedAnswers, setConfirmedAnswers] = useState<Record<string, string[]> | null>(null);
   const [index, setIndex] = useState(0);
   const [complete, setComplete] = useState(false);
   const [note, setNote] = useState('');
@@ -52,11 +53,20 @@ function TrainingSpace({ locale }: { locale: Locale }) {
             <span aria-hidden="true">{String(step).padStart(2, '0')}</span>{t['step' + step]}
           </li>)}</ol>}
       </aside>
-      {complete ? <PersonalSpace locale={language} answers={answers} note={note} onNote={setNote}
-        onEdit={() => { setIndex(0); setComplete(false); }} /> :
-        <QuestionScreen key={question.id} locale={language} question={question} index={index} total={questions.length}
-          values={answers[question.id] ?? []} onChange={values => setAnswers(previous => updateProfileAnswer(previous, question.id, values))}
-          onBack={() => setIndex(index - 1)} onNext={() => index + 1 === questions.length ? setComplete(true) : setIndex(index + 1)} />}
+      {confirmedAnswers && <div className="space-result" hidden={!complete}>
+        <PersonalSpace locale={language} answers={confirmedAnswers} note={note} onNote={setNote} visible={complete}
+          onEdit={() => { setIndex(0); setComplete(false); }} />
+      </div>}
+      {!complete && <QuestionScreen key={question.id} locale={language} question={question} index={index} total={questions.length}
+        values={answers[question.id] ?? []} onChange={values => setAnswers(previous => updateProfileAnswer(previous, question.id, values))}
+        onBack={() => setIndex(index - 1)} onNext={() => {
+          if (index + 1 < questions.length) {
+            setIndex(index + 1);
+          } else {
+            setConfirmedAnswers(answers);
+            setComplete(true);
+          }
+        }} />}
     </div>
   </main>;
 }

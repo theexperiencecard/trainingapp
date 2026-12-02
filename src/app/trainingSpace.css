@@ -28,6 +28,7 @@ body:has(.training-space) { background: #e8eef1; }
 .cover-steps li { padding: .55rem 0; display: flex; align-items: center; gap: .7rem; font-weight: 580; }
 .cover-steps li span { border: 1px solid #c9d8db; border-radius: 50%; width: 2rem; height: 2rem; display: grid; place-items: center; font-size: .78rem; }
 .cover-steps [aria-current] span { background: var(--wing); color: #242728; border-color: var(--wing); }
+.space-result { min-width: 0; }
 .space-form, .space-home { min-width: 0; padding: clamp(1.4rem, 3.4vw, 3.5rem); }
 .training-space :is(h2,h3,h4,h5) { font-family: "Barlow Condensed", sans-serif; line-height: 1.05; letter-spacing: -.012em; }
 .training-space h2 { font-size: clamp(2.15rem, 3.6vw, 3.4rem); margin: 1.35rem 0 .5rem; }

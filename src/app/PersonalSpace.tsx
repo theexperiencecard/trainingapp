@@ -5,18 +5,20 @@ import { profileCatalog, profileText } from './trainingText';
 import { WeekPreview } from './WeekPreview';
 
 type Props = {
-  locale: Locale; answers: Record<string, string[]>; note: string;
+  locale: Locale; answers: Record<string, string[]>; note: string; visible: boolean;
   onNote: (value: string) => void; onEdit: () => void;
 };
 
-export function PersonalSpace({ locale, answers, note, onNote, onEdit }: Props) {
+export function PersonalSpace({ locale, answers, note, onNote, onEdit, visible }: Props) {
   const t = profileText[locale];
   const direction = profileDirection(answers);
   const focus = profileFocus(answers);
   const [tab, setTab] = useState<'week' | 'notes'>('week');
   const [help, setHelp] = useState(true);
   const title = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { title.current?.focus({ preventScroll: true }); }, []);
+  useEffect(() => {
+    if (visible) title.current?.focus({ preventScroll: true });
+  }, [visible]);
 
   return <section className="space-home">
     <h2 tabIndex={-1} ref={title}>{t.mySpace}</h2>
@@ -28,7 +30,7 @@ export function PersonalSpace({ locale, answers, note, onNote, onEdit }: Props) 
     <p>{direction ? t[direction.startingPoint] : t.goalNeeded}</p>
     {focus && <p>{t[focus]}</p>}
     <div className="space-toolbar">
-      <button type="button" className="quiet" onClick={onEdit}>{t.edit}</button>
+      <button type="button" className="quiet" onClick={() => { setTab('week'); onEdit(); }}>{t.edit}</button>
       <button type="button" className="quiet" aria-expanded={help} onClick={() => setHelp(!help)}>{t.help}</button>
     </div>
     <nav className="space-tabs" aria-label={t.mySpace}>

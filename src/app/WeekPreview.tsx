@@ -19,13 +19,25 @@ type Props = {
   onStart?: (day: SessionChoice) => void;
 };
 
-export function WeekPreview({ answers, locale, activeSession, onStart, journal, equipmentLabels }: Props) {
+export function WeekPreview(props: Props) {
+  const { answers } = props;
+  const selection = weekPreview(answers);
+  const template = selection.week?.description;
+  const editablePress = Boolean((template === 'strengthWeek' || template === 'muscleWeek') &&
+    answers.equipment?.includes('machine') && !answers.avoid?.includes('avoidMachinePress'));
+
+  // Discard edits when the confirmed week or its substitution eligibility changes.
+  return <WeekContent key={`${template ?? 'none'}:${editablePress}`} {...props}
+    selection={selection} editablePress={editablePress} />;
+}
+
+function WeekContent({
+  locale, activeSession, onStart, journal, equipmentLabels, selection, editablePress,
+}: Props & { selection: ReturnType<typeof weekPreview>; editablePress: boolean }) {
   const text = weekText[locale];
   const reasonsText: Record<string, string> = text;
-  const { week, reasons, missingEquipment, time } = weekPreview(answers);
+  const { week, reasons, missingEquipment, time } = selection;
   const [presses, setPresses] = useState<[PressExercise, PressExercise]>(['bench', 'bench']);
-  const editablePress = (week?.description === 'strengthWeek' || week?.description === 'muscleWeek') &&
-    answers.equipment?.includes('machine') && !answers.avoid?.includes('avoidMachinePress');
   function changePress(day: 0 | 1, exercise: PressExercise) {
     setPresses(current => day === 0 ? [exercise, current[1]] : [current[0], exercise]);
   }

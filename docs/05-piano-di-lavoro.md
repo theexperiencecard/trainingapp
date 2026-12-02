@@ -301,16 +301,16 @@ La prima dimostrazione interna prevista nella stima è disponibile in questa bui
 
 Verificati in Chromium la registrazione delle due serie sui tre rami, i volumi 480/250 o 960 kg, la riapertura della build offline, il ripristino del timer e il cronometro, la lingua e la larghezza di 360 px. Verificati anche manifest, rifiuto di asset con hash errato, esclusione degli endpoint API e cambio di versione dopo la chiusura della scheda. Questi riscontri anticipano la demo iniziale. La stima del pilot dipende ancora da revisione, account, sync e dispositivi reali.
 
-## Diario integrato e distanza dal pilot · 23 novembre 2026
+## Diario integrato e distanza dal pilot · verifica 2 dicembre 2026
 
 La PR #1 di Claude partiva dal 7dc3172 e aggiungeva un secondo diario IndexedDB. Dalla PR provengono l'inserimento dei valori al momento della registrazione, la virgola decimale, la distinzione tra carico mancante e zero e i casi di prova in Chromium. L'integrazione mantiene gli stati svolta/saltata/annullata, le revisioni per campo e lo storico giornaliero per configurazione. Un ID di operazione ripetuto con contenuto differente è respinto. Un giorno con carichi incompleti mostra il conteggio delle serie e segnala che il volume è sconosciuto. [PR originale](https://github.com/theexperiencecard/trainingapp/pull/1)
 
-Per stimare il progresso, il traguardo è il pilot della prima versione installata sulla Home, con questionario, scheda adatta all'obiettivo, seduta completa, account e sincronizzazione. La seguente ripartizione è un giudizio di pianificazione, da rifare al primo flusso completo. La somma attuale è circa un terzo.
+Per stimare il progresso, il traguardo è il pilot della prima versione installata sulla Home, con questionario, scheda adatta all'obiettivo, seduta completa, account e sincronizzazione. La seguente ripartizione è un giudizio di pianificazione, da rifare al primo flusso completo. La stima attuale è 35 punti su 100, circa un terzo. È una valutazione del percorso verso il pilot e non una misura del tempo restante.
 
 | Ambito | Peso indicativo | Punti maturati | Riscontro |
 | --- | ---: | ---: | --- |
 | Scienza, catalogo e motore | 30 | 9 | Fonti e casi per cinque famiglie pronti. Mancano parere professionale, catalogo approvato e motore. |
-| Dal questionario alla seduta conclusa | 25 | 7 | Preferenze, simulazione di sostituzione e timer provabili. Manca il collegamento a una scheda e a tutti i passaggi di una seduta. |
+| Dal questionario alla seduta conclusa | 25 | 10 | Questionario e spazio personale con due giornate visibili e un cambio di esercizio per giornata. La seduta guidata è dimostrabile nel laboratorio. Per l’uso ordinario serve una scheda reale che si possa ritrovare alla riapertura. |
 | Diario, offline e progressi | 20 | 15 | Serie e correzioni locali, conflitti, ripristino e grafici per attrezzo. Copertura sintetica ancora limitata. |
 | Account, privacy e sincronizzazione | 15 | 0 | Specifiche disponibili. Accesso, isolamento degli utenti, esportazione e sync da realizzare. |
 | Collaudo mobile e preparazione pilot | 10 | 1 | Verifiche automatiche e browser desktop disponibili. Servono i due telefoni reali e prova d'uso. |
@@ -396,10 +396,12 @@ Per il caso F01 a casa senza attrezzi, l’esito del questionario indica quali a
 
 Nel punto 2.2 il caso F01-Casa del 29 apre due sedute sintetiche parziali se la persona può e vuole usare il pavimento. Sono provati il passaggio dal ponte e dead bug della prima seduta ai riferimenti della seconda e il confronto con la sola disponibilità del pavimento cambiata. Il revisore deve decidere la copertura completa per entrambi i profili.
 
-Nel punto 2.7 l’anteprima F03/F04 permette di cambiare o ripristinare la spinta di una singola giornata prima di aprirla. La guida usa quella scelta per entrambe le serie. Il cambio in corsa dopo la prima serie resta disponibile per la panca prevista. La prova verifica correzione della seduta futura, campi M1 vuoti, storico separato e annullamento dopo il salvataggio. Le modifiche alla settimana dimostrativa valgono fino alla modifica del profilo o alla ricarica. Prescrizione e sostituzioni per schede reali attendono R2.
+Nel punto 2.7 l’anteprima F03/F04 permette di cambiare o ripristinare la spinta di una singola giornata prima di aprirla. La guida usa quella scelta per entrambe le serie. Il cambio in corsa dopo la prima serie resta disponibile per la panca prevista. La prova verifica correzione della seduta futura, campi M1 vuoti, storico separato e annullamento dopo il salvataggio. Le modifiche nel laboratorio valgono fino alla modifica del profilo o alla ricarica. Prescrizione e sostituzioni per schede reali attendono R2.
 
 Il 2 dicembre è stata scelta la sola prova locale. Prossimo risultato visibile da valutare con il fondatore: dopo il parere F01-Casa del 29, una persona del profilo iniziale deve poter capire e seguire la prima seduta e ritrovare nella seconda quanto ha fatto. L’anteprima parziale e il diario dimostrano solo parte di questo percorso.
 
 Il percorso iniziale da provare è il questionario a domanda singola con ritorno alle risposte, seguito dallo spazio personale. Il prototipo Quota è il riferimento visivo. La settimana usa il selettore esistente. Gli appunti e la guida contestuale sono disponibili dopo la conferma. La consegna locale è uno ZIP autonomo per computer. Le prove tecniche precedenti hanno un ingresso separato.
 
 La pagina personale del questionario mostra subito la settimana compatibile. Nei casi F03/F04 il controllo sulla riga della panca cambia quel movimento nella sola giornata scelta. La spiegazione precede la conferma, il ripristino riporta alla panca. La stima M1 resta aperta. Per gli altri esercizi serve la revisione delle alternative. La prova del pacchetto ZIP copre il profilo domestico, il cambio del vincolo sul pavimento e il confronto tra le due giornate per la sostituzione in palestra.
+
+Nello spazio personale il cambio si conserva anche dopo aver confermato nuove risposte, se la settimana di esempio e l’idoneità della M1 coincidono. Se la macchina diventa incompatibile, la scelta viene scartata. La ricarica azzera la prova.
