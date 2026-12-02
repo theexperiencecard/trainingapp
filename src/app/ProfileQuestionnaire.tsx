@@ -2,9 +2,6 @@ import type { PlanProfile } from '../core/planSelection';
 import { useEffect, useId, useRef, useState } from 'react';
 import { demoText } from '../locales/sessions';
 import type { Locale } from '../locales/messages';
-import de from '../locales/profile-de.json';
-import en from '../locales/profile-en.json';
-import it from '../locales/profile-it.json';
 import { updateProfileAnswer, visibleProfileQuestions } from './profileBranches';
 import { planProfileFromAnswers, profileDirection } from './profileDirection';
 import type { SessionChoice } from './guidedWeeks';
@@ -12,7 +9,7 @@ import type { LocalJournalState } from './journalUpdates';
 import { WeekPreview } from './WeekPreview';
 import { pressComparison } from './pressComparison';
 
-const translations = { it, de, en } satisfies Record<Locale, typeof it>;
+import { profileCatalog as translations } from './trainingText';
 
 type ProfileQuestionnaireProps = {
   locale: Locale;

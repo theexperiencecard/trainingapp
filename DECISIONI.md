@@ -59,3 +59,5 @@ Per ponte glutei e dead bug il grafico del diario mostra il totale delle ripetiz
 Per chi comincia a casa senza attrezzi né riferimenti, il prototipo chiede se è praticabile il lavoro a terra quando la risposta può aprire il frammento del caso 28. Mostra il limite della copertura prima di aprirlo. Entrambi i profili attendono il parere R2 per una scheda completa.
 
 Per il cambio di entrambe le spinte di una giornata F03/F04, l’anteprima mantiene il numero di serie e chiede le misure effettive sulla M1. La durata del caso originale resta identificata come stima con la panca. Ripristinare la panca modifica solo il lavoro previsto.
+
+Il 2 dicembre il fondatore ha dato priorità al percorso questionario → app personalizzata. L’ingresso ordinario apre solo il questionario. Le funzioni dimostrative precedenti restano raggiungibili dal laboratorio tecnico. La verifica con il fondatore usa il pacchetto scaricabile.

@@ -13,6 +13,6 @@ function render(offlineStatus?: OfflineStatus) {
 }
 
 render();
-if (import.meta.env.PROD && ['http:', 'https:'].includes(location.protocol)) {
+if (import.meta.env.PROD && !document.documentElement.hasAttribute('data-portable') && ['http:', 'https:'].includes(location.protocol)) {
   registerOffline(render);
 }

@@ -132,7 +132,7 @@ async function openPlannedWalk(page, goal = 'general', experience = 'returning')
 }
 
 async function uiRegression(page, url) {
-  await page.goto(url);
+  await page.goto(url + '?view=lab');
   await expect(page.getByText(shell.offlineReady, { exact: true })).toBeVisible();
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   await expect(page.getByText('42,5 kg', { exact: false }).first()).toBeVisible();

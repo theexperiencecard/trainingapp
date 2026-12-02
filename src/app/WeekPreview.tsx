@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { PressExercise } from '../core/sampleExercises';
 import type { Locale } from '../locales/messages';
+import { profileText } from './trainingText';
 import { journalText } from '../locales/journal';
 import { demoText, weekText } from '../locales/sessions';
 import type { LocalJournalState } from './journalUpdates';
@@ -12,9 +13,9 @@ type Props = {
   answers: Record<string, string[]>;
   locale: Locale;
   equipmentLabels: Record<ExampleEquipment, string>;
-  journal: LocalJournalState;
+  journal?: LocalJournalState;
   activeSession: SessionChoice | null;
-  onStart: (day: SessionChoice) => void;
+  onStart?: (day: SessionChoice) => void;
 };
 
 export function WeekPreview({ answers, locale, activeSession, onStart, journal, equipmentLabels }: Props) {
@@ -49,11 +50,11 @@ export function WeekPreview({ answers, locale, activeSession, onStart, journal, 
       {activeSession && !openInPreview && <p>{resumeLink}</p>}
       {week ? (
         <>
-          <p>{text[week.description]}</p>
+          <p>{!onStart && week.description === 'homeFloorWeek' ? profileText[locale].homeOverview : text[week.description]}</p>
           <details>
             <summary>{text.open}</summary>
             <p>{text[week.setup]}</p>
-            {week.walkMinutesPerDay > 0 && <WalkingWeekProgress locale={locale} journal={journal}
+            {journal && week.walkMinutesPerDay > 0 && <WalkingWeekProgress locale={locale} journal={journal}
               plannedMinutes={week.walkMinutesPerDay * week.days.length} />}
             {editablePress && <p>{text.pressScope}</p>}
             {activeSession && <p>{text.finishOpenSession}</p>}
@@ -83,13 +84,13 @@ export function WeekPreview({ answers, locale, activeSession, onStart, journal, 
                     {choice.press === 'machine' && <p>{demoText[locale][week.description === 'strengthWeek' ? 'machineTradeoff' : 'machineMovement']}</p>}
                   </>}
                   <p>{plannedSets(total)}</p>
-                  {week.description === 'homeFloorWeek' && <p>{text[dayIndex === 0 ? 'homeFirst' : 'homeSecond']}</p>}
+                  {onStart && week.description === 'homeFloorWeek' && <p>{text[dayIndex === 0 ? 'homeFirst' : 'homeSecond']}</p>}
                   <ol>{day.blocks.map(block => <li key={block.exercise}>
                     <span>{text[block.exercise]}</span> · {plannedSets(block.repetitions.length)}
                   </li>)}</ol>
-                  {week.walkMinutesPerDay > 0 && <p>{text.walk.replace('{minutes}', String(week.walkMinutesPerDay))} <a href="#walk-entry-heading">{journalText[locale].walkLink}</a></p>}
+                  {week.walkMinutesPerDay > 0 && <p>{text.walk.replace('{minutes}', String(week.walkMinutesPerDay))} {journal && <a href="#walk-entry-heading">{journalText[locale].walkLink}</a>}</p>}
                   {openInPreview && activeSession.day === dayIndex && <p>{resumeLink}</p>}
-                  {!activeSession && <button type="button" onClick={() => onStart(choice)}>
+                  {onStart && !activeSession && <button type="button" onClick={() => onStart(choice)}>
                     {text.startSession}
                   </button>}
                 </section>

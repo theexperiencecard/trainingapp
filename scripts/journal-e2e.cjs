@@ -71,7 +71,7 @@ async function verify() {
   try {
     ctx = await launch();
     let page = ctx.pages()[0];
-    await page.goto(url);
+    await page.goto(url + '?view=lab');
     await expect(page.getByText(shell.offlineReady, { exact: true })).toBeVisible();
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
     await ctx.setOffline(true);
@@ -92,7 +92,7 @@ async function verify() {
     ctx = await launch();
     await ctx.setOffline(true);
     page = ctx.pages()[0];
-    await page.goto(url);
+    await page.goto(url + '?view=lab');
     await expect(history(page)).toHaveCount(1);
     assert.deepEqual(await snapshot(page), first);
     console.log('OK offline write and complete browser restart with the same record and local date');
@@ -123,7 +123,7 @@ async function verify() {
     console.log('OK atomic rollback, retry, separate equipment volumes');
 
     const second = await ctx.newPage();
-    await second.goto(url);
+    await second.goto(url + '?view=lab');
     await expect(history(second)).toHaveCount(2);
     await edit(page, 1, 'reps', '9');
     await edit(second, 1, 'kg', '27,5');

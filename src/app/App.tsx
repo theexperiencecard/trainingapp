@@ -1,69 +1,62 @@
 import { useEffect, useState } from 'react';
 import { messages, type Locale } from '../locales/messages';
 import type { OfflineStatus } from '../registerOffline';
-import { useLocalJournal } from './journalUpdates';
-import { LegacyJournal } from './LegacyJournal';
-import { LocalJournal } from './LocalJournal';
-import type { PlanProfile } from '../core/planSelection';
-import { ProfileQuestionnaire } from './ProfileQuestionnaire';
-import { SessionDemo } from './SessionDemo';
-import { WeekExampleSession } from './WeekExampleSession';
-import { dayHeadingId, type SessionChoice } from './guidedWeeks';
-import { WorkoutTimer, WorkoutTimerProvider } from './WorkoutTimer';
+import { visibleProfileQuestions, updateProfileAnswer } from './profileBranches';
+import { profileText } from './trainingText';
+import { QuestionScreen } from './QuestionScreen';
+import { PersonalSpace } from './PersonalSpace';
+import { TrainingLab } from './TrainingLab';
+import './trainingSpace.css';
 
-type AppProps = { locale?: Locale; offlineStatus?: OfflineStatus | undefined };
+type Props = { locale?: Locale; offlineStatus?: OfflineStatus | undefined };
 
-export function App({ locale = 'it', offlineStatus }: AppProps) {
-  const journal = useLocalJournal();
+export function App(props: Props) {
+  if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('view') === 'lab') {
+    return <TrainingLab {...props} />;
+  }
+  return <TrainingSpace locale={props.locale ?? 'it'} />;
+}
+
+function TrainingSpace({ locale }: { locale: Locale }) {
   const [language, setLanguage] = useState(locale);
-  const [profile, setProfile] = useState<PlanProfile>();
-  const [sessionChoice, setSessionChoice] = useState<SessionChoice | null>(null);
-  const text = messages[language];
-
+  const [answers, setAnswers] = useState<Record<string, string[]>>({});
+  const [index, setIndex] = useState(0);
+  const [complete, setComplete] = useState(false);
+  const [note, setNote] = useState('');
+  const questions = visibleProfileQuestions(answers);
+  const question = questions[index]!;
+  const t = profileText[language];
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = text.title;
-  }, [language, text.title]);
+    document.title = t.brand + ' · ' + (complete ? t.mySpace : t.heading);
+  }, [language, complete, t]);
 
-  return (
-    <WorkoutTimerProvider>
-      <main>
-        <header>
-          <div className="language-picker">
-            <label htmlFor="app-language">{text.language}</label>
-            <select id="app-language" value={language} onChange={(event) => {
-              const value = event.target.value;
-              if (value === 'it' || value === 'de' || value === 'en') setLanguage(value);
-            }}>
-              <option lang="it" value="it">{messages.it.languageName}</option>
-              <option lang="de" value="de">{messages.de.languageName}</option>
-              <option lang="en" value="en">{messages.en.languageName}</option>
-            </select>
-          </div>
-          <h1>{text.heading}</h1>
-        </header>
-        <ProfileQuestionnaire journal={journal} locale={language} onReview={setProfile} activeSession={sessionChoice}
-          onStart={day => setSessionChoice(current => current ?? day)} />
-        {sessionChoice !== null && <WeekExampleSession choice={sessionChoice} budgetMinutes={(profile?.maxSessionSeconds ?? 0) / 60}
-          allowMachine={Boolean(profile?.equipment.includes('machine') && !profile.avoidedExercises.includes('avoidMachinePress'))}
-          locale={language} journal={journal}
-          onClose={() => {
-            setSessionChoice(null);
-            const dayHeading = document.getElementById(dayHeadingId(sessionChoice));
-            if (dayHeading && !dayHeading.closest('details:not([open])')) dayHeading.focus();
-            else document.getElementById('profile-start')?.focus();
-          }} />}
-        <details className="example-panel">
-          <summary>{text.example}</summary>
-          <SessionDemo locale={language} profile={profile} journal={journal} />
-        </details>
-        <WorkoutTimer locale={language} />
-        <LocalJournal locale={language} journal={journal} activeSession={sessionChoice} />
-        <LegacyJournal locale={language} />
-        {offlineStatus && (
-          <p role="status">{offlineStatus === 'ready' ? text.offlineReady : text.offlineUnavailable}</p>
-        )}
-      </main>
-    </WorkoutTimerProvider>
-  );
+  return <main className="training-space">
+    <header className="space-bar">
+      <strong className="brand"><i aria-hidden="true" />{t.brand}</strong>
+      <label className="space-language"><span>{messages[language].language}</span>
+        <select value={language} onChange={event => {
+          const value = event.target.value;
+          if (value === 'it' || value === 'de' || value === 'en') setLanguage(value);
+        }}>{(['it', 'de', 'en'] as const).map(lang => <option key={lang} value={lang}>{messages[lang].languageName}</option>)}</select>
+      </label>
+    </header>
+    <div className="space-layout">
+      <aside className="space-cover">
+        <div className="cover-title"><span>{complete ? t.mySpace : t.heading}</span>
+          <h1>{complete ? t[answers.goal?.[0] ?? 'undecided'] : t.beginTitle}</h1>
+          {!complete && <p>{t.beginCopy}</p>}
+        </div>
+        {!complete && <ol className="cover-steps">{[1, 2, 3].map(step =>
+          <li key={step} aria-current={question.step === step ? 'step' : undefined}>
+            <span aria-hidden="true">{String(step).padStart(2, '0')}</span>{t['step' + step]}
+          </li>)}</ol>}
+      </aside>
+      {complete ? <PersonalSpace locale={language} answers={answers} note={note} onNote={setNote}
+        onEdit={() => { setIndex(0); setComplete(false); }} /> :
+        <QuestionScreen key={question.id} locale={language} question={question} index={index} total={questions.length}
+          values={answers[question.id] ?? []} onChange={values => setAnswers(previous => updateProfileAnswer(previous, question.id, values))}
+          onBack={() => setIndex(index - 1)} onNext={() => index + 1 === questions.length ? setComplete(true) : setIndex(index + 1)} />}
+    </div>
+  </main>;
 }

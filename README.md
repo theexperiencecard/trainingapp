@@ -5,15 +5,19 @@ Repository di riferimento: https://github.com/theexperiencecard/trainingapp, ram
 Per riprendere il lavoro con una nuova IA: leggere [CONTEXTO.md](CONTEXTO.md) e
 [AGENTS.md](AGENTS.md), poi solo i documenti indicati per il prossimo compito.
 
-Anteprima interna in italiano, tedesco e inglese. Contiene un diario persistente di prova, grafici del volume per attrezzo, un questionario di preferenze con riepilogo, timer e una seduta guidata di esempio con sostituzione.
+Al primo accesso si apre il questionario. Ogni risposta aggiorna le domande pertinenti. Dopo la conferma si entra nello spazio personale con disponibilità, settimana di esempio quando compatibile e appunti temporanei.
 
 ## Provarla in tre passi
 
-1. Con Node 24.22.1 e npm 11 esegui `npm ci`, `npm run build` e `npm run preview`. Apri l'indirizzo locale mostrato da Vite e attendi la conferma di disponibilità offline.
-2. Apri «Prova una seduta guidata», avvia la prova e registra la prima serie. Usa il timer se vuoi, scegli la chest press M1 per la seconda serie, registrala e apri il diario dal riepilogo. Alla prima prova i due attrezzi mostrano rispettivamente 480 e 250 kg.
-3. Disattiva la rete e riapri lo stesso indirizzo nello stesso browser. Correggi, segna come saltata o ripristina una serie e ricontrolla il grafico. Le preferenze e il passo corrente della seduta di esempio ripartono da zero. Le serie confermate e il timer attivo si conservano.
+1. Estrai lo ZIP della prova in una cartella e apri `index.html` in un browser del computer.
+2. Scegli una risposta e premi **Continua**. Con **Indietro** puoi correggerla. Le domande a scelta multipla accettano più risposte.
+3. Premi **Entra nella mia app**. Esplora la settimana, apri gli appunti o modifica le risposte. La chiusura o la ricarica della pagina azzera questa prova.
 
-La shell offline di produzione richiede una prima apertura online su HTTPS o localhost. Per lo sviluppo usa `npm run dev`. Gli eventuali dati della prima anteprima della PR #1 sono consultabili nello stesso browser e sulla stessa origine, in uno storico separato in sola lettura.
+Se il browser aziendale blocca i file HTML locali, nella cartella estratta esegui `python3 -m http.server 8765 --bind 127.0.0.1` (Windows con Python: `py -m http.server 8765 --bind 127.0.0.1`) e apri `http://127.0.0.1:8765/`.
+
+Per gli sviluppatori: con Node 24.22.1 e npm 11 eseguire `npm ci`, `npm run build` e `npm run preview`. Per generare il pacchetto della build eseguire `python3 scripts/portable.py /tmp/Trainingapp.zip`. I test storici di diario, timer e sedute dimostrative usano il percorso interno `/?view=lab`.
+
+La direzione visiva riprende la palette e i titoli condensati di *Quota*. Il font [Barlow Condensed](https://github.com/google/fonts/tree/main/ofl/barlowcondensed) è incluso con la licenza OFL. La [fotografia alpina](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b) è distribuita secondo la [licenza Unsplash](https://unsplash.com/license). Entrambe le risorse sono incluse nel file locale. Per la navigazione del modulo si è consultato il [modello delle pagine a domanda singola](https://github.com/alphagov/govuk-design-system/blob/main/src/patterns/question-pages/index.md).
 
 ## Stato dell’anteprima su GitHub Pages
 
