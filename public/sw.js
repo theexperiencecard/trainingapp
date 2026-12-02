@@ -34,7 +34,7 @@ self.addEventListener('fetch', event => {
   const url = request.url;
   // In-page links still refer to the cached start document when reloaded.
   const page = new URL(url);
-  if (page.search === '?view=lab') page.search = '';
+  if (['?view=lab', '?view=pilot', '?view=questionnaire'].includes(page.search)) page.search = '';
   page.hash = '';
   const isStart = request.mode === 'navigate' && page.href === self.registration.scope;
   if (!isStart && !urls.has(url)) return;

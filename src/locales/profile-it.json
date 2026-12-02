@@ -102,5 +102,22 @@
   "timeLabel": "Minuti per seduta",
   "locationLabel": "Ambiente",
   "homeOverview": "Con due giornate distanziate puoi esplorare il ponte glutei e il dead bug a corpo libero. Per il tuo profilo manca ancora una scheda completa verificata.",
-  "noPlan": "Per il tuo obiettivo manca ancora una scheda verificata."
+  "noPlan": "Per il tuo obiettivo manca ancora una scheda verificata.",
+  "pilotTitle": "La mia scheda",
+  "pilotEntry": "Usa la tua scheda",
+  "pilotIntro": "Inserisci la settimana che segui già. Durante la seduta puoi spuntare o cambiare un esercizio.",
+  "pilotCount": "{done} di {total} esercizi completati",
+  "pilotExercise": "Esercizio e serie",
+  "pilotPlaceholder": "Es. Panca · 3 × 8",
+  "pilotAdd": "Aggiungi",
+  "pilotEdit": "Cambia {exercise}",
+  "pilotEditButton": "Cambia",
+  "pilotSaveEdit": "Salva esercizio",
+  "pilotCancel": "Annulla",
+  "pilotDownload": "Scarica scheda e spunte",
+  "pilotOpen": "Apri una scheda salvata",
+  "pilotSaveHint": "Prima di chiudere scarica la scheda. La prossima volta apri dall’app il file .md più recente.",
+  "pilotBadFile": "Scegli un file .md scaricato da questa prova.",
+  "pilotLoaded": "Scheda e spunte caricate.",
+  "pilotReplace": "Aprire il file al posto della scheda visualizzata?"
 }

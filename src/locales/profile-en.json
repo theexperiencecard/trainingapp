@@ -102,5 +102,22 @@
   "timeLabel": "Minutes per session",
   "locationLabel": "Training location",
   "homeOverview": "Across two spaced days you can explore the bodyweight bridge and dead bug examples. A complete reviewed plan for your profile is still missing.",
-  "noPlan": "A reviewed plan for your goal is still missing."
+  "noPlan": "A reviewed plan for your goal is still missing.",
+  "pilotTitle": "My workout plan",
+  "pilotEntry": "Use your own plan",
+  "pilotIntro": "Enter the week you already follow. You can tick off or edit an exercise during the session.",
+  "pilotCount": "{done} of {total} exercises completed",
+  "pilotExercise": "Exercise and sets",
+  "pilotPlaceholder": "E.g. Bench press · 3 × 8",
+  "pilotAdd": "Add",
+  "pilotEdit": "Change {exercise}",
+  "pilotEditButton": "Change",
+  "pilotSaveEdit": "Save exercise",
+  "pilotCancel": "Cancel",
+  "pilotDownload": "Download plan and progress",
+  "pilotOpen": "Open a saved plan",
+  "pilotSaveHint": "Download your plan before closing. Next time, open the latest .md file in the app.",
+  "pilotBadFile": "Choose an .md file downloaded from this prototype.",
+  "pilotLoaded": "Plan and progress loaded.",
+  "pilotReplace": "Open the file in place of the displayed plan?"
 }

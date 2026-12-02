@@ -5,14 +5,19 @@ import { visibleProfileQuestions, updateProfileAnswer } from './profileBranches'
 import { profileText } from './trainingText';
 import { QuestionScreen } from './QuestionScreen';
 import { PersonalSpace } from './PersonalSpace';
+import { ManualPilot } from './ManualPilot';
 import { TrainingLab } from './TrainingLab';
 import './trainingSpace.css';
 
 type Props = { locale?: Locale; offlineStatus?: OfflineStatus | undefined };
 
 export function App(props: Props) {
-  if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('view') === 'lab') {
-    return <TrainingLab {...props} />;
+  if (typeof location !== 'undefined') {
+    const view = new URLSearchParams(location.search).get('view');
+    if (view === 'lab') return <TrainingLab {...props} />;
+    if (view === 'pilot' || (view === null && document.documentElement.hasAttribute('data-pilot'))) {
+      return <ManualPilot locale={props.locale ?? 'it'} />;
+    }
   }
   return <TrainingSpace locale={props.locale ?? 'it'} />;
 }
@@ -46,7 +51,7 @@ function TrainingSpace({ locale }: { locale: Locale }) {
       <aside className="space-cover">
         <div className="cover-title"><span>{complete ? t.mySpace : t.heading}</span>
           <h1>{complete ? t[answers.goal?.[0] ?? 'undecided'] : t.beginTitle}</h1>
-          {!complete && <p>{t.beginCopy}</p>}
+          {!complete && <><p>{t.beginCopy}</p><a className="space-manual-link" href="?view=pilot">{t.pilotEntry}</a></>}
         </div>
         {!complete && <ol className="cover-steps">{[1, 2, 3].map(step =>
           <li key={step} aria-current={question.step === step ? 'step' : undefined}>

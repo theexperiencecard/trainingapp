@@ -16,7 +16,9 @@ js = (dist / script[1]).read_text().replace('</script', r'<\/script')
 css = (dist / style[1]).read_text()
 html = html.replace(script[0], '<script type="module">' + js + '</script>')
 html = html.replace(style[0], '<style>' + css + '</style>')
-html = html.replace('<html lang="it">', '<html lang="it" data-portable>')
+pilot = '--pilot' in sys.argv[2:]
+flags = 'data-portable data-pilot' if pilot else 'data-portable'
+html = html.replace('<html lang="it">', f'<html lang="it" {flags}>')
 html = re.sub(r'\s*<link rel="(?:manifest|apple-touch-icon)"[^>]+>', '', html)
 html = html.replace('<div id="root"></div>', '<div id="root"><p>Estrai lo ZIP e apri index.html in Chrome, Edge, Firefox o Safari per compilare il questionario.</p></div>')
 
@@ -34,6 +36,14 @@ Su Windows con Python puoi usare:
     py -m http.server 8765 --bind 127.0.0.1
 Apri http://127.0.0.1:8765/ e lascia il terminale aperto durante la prova.
 """
+if pilot:
+    instructions = instructions.replace(
+        "3. Scegli la risposta e premi Continua. Indietro conserva la scelta.\n   Alla fine premi Entra nella mia app.\n\nLe risposte e gli appunti restano disponibili durante questa apertura.",
+        "3. Scegli un giorno e inserisci gli esercizi della tua scheda.\n"
+        "   Durante la seduta puoi cambiare un esercizio e spuntare quanto fatto.\n"
+        "4. Scarica la scheda prima di chiudere. Riapri index.html e importa il file .md.\n\n"
+        "Il file .md contiene scheda e spunte. Conserva la versione piu recente.",
+    )
 with ZipFile(sys.argv[1], 'w', compression=ZIP_DEFLATED) as package:
     package.writestr('index.html', html)
     package.writestr('LEGGIMI.txt', instructions)

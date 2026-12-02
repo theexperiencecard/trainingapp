@@ -19,6 +19,10 @@ Per gli sviluppatori: con Node 24.22.1 e npm 11 eseguire `npm ci`, `npm run buil
 
 La direzione visiva riprende la palette e i titoli condensati di *Quota*. Il font [Barlow Condensed](https://github.com/google/fonts/tree/main/ofl/barlowcondensed) è incluso con la licenza OFL. La [fotografia alpina](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b) è distribuita secondo la [licenza Unsplash](https://unsplash.com/license). Entrambe le risorse sono incluse nel file locale. Per la navigazione del modulo si è consultato il [modello delle pagine a domanda singola](https://github.com/alphagov/govuk-design-system/blob/main/src/patterns/question-pages/index.md).
 
+## Prima prova personale
+
+Per aprire direttamente la scheda manuale usa `?view=pilot` oppure genera lo ZIP con `python3 scripts/portable.py /tmp/Trainingapp-pilota.zip --pilot` dopo la build. Inserisci il programma che segui già, cambia o spunta un esercizio e scarica il file .md. Alla riapertura usa **Apri una scheda salvata**. La voce **Questionario di allenamento** rimanda al percorso già disponibile.
+
 ## Stato dell’anteprima su GitHub Pages
 
 Verifica del 2 dicembre 2026. [GitHub Pages](https://theexperiencecard.github.io/trainingapp/) serve il sorgente di `main` e la richiesta a `/src/main.tsx` restituisce 404. Per provare oggi l’app usa la build locale descritta sopra.

@@ -102,5 +102,22 @@
   "timeLabel": "Minuten pro Einheit",
   "locationLabel": "Trainingsort",
   "homeOverview": "An zwei getrennten Tagen kannst du die Beispiele Beckenbrücke und Dead Bug ohne Geräte ansehen. Für dein Profil fehlt noch ein vollständiger geprüfter Plan.",
-  "noPlan": "Für dein Ziel fehlt noch ein geprüfter Plan."
+  "noPlan": "Für dein Ziel fehlt noch ein geprüfter Plan.",
+  "pilotTitle": "Mein Trainingsplan",
+  "pilotEntry": "Eigenen Trainingsplan verwenden",
+  "pilotIntro": "Trage deine bestehende Trainingswoche ein. In der Einheit kannst du Übungen abhaken oder ändern.",
+  "pilotCount": "{done} von {total} Übungen abgeschlossen",
+  "pilotExercise": "Übung und Sätze",
+  "pilotPlaceholder": "Z. B. Bankdrücken · 3 × 8",
+  "pilotAdd": "Hinzufügen",
+  "pilotEdit": "{exercise} ändern",
+  "pilotEditButton": "Ändern",
+  "pilotSaveEdit": "Übung speichern",
+  "pilotCancel": "Abbrechen",
+  "pilotDownload": "Plan und Fortschritt herunterladen",
+  "pilotOpen": "Gespeicherten Plan öffnen",
+  "pilotSaveHint": "Lade den Plan vor dem Schließen herunter. Öffne beim nächsten Mal die neueste MD-Datei in der App.",
+  "pilotBadFile": "Wähle eine MD-Datei aus diesem Prototyp.",
+  "pilotLoaded": "Plan und Fortschritt geladen.",
+  "pilotReplace": "Die Datei anstelle des angezeigten Plans öffnen?"
 }

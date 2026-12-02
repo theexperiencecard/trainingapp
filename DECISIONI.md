@@ -65,3 +65,5 @@ Il 2 dicembre il fondatore ha dato priorità al percorso questionario → app pe
 Il 2 dicembre la settimana è stata resa visibile nello spazio personale. Il controllo sulla riga riusa la coppia panca/M1 e le regole del caso dimostrativo. La prova sullo ZIP conferma un risultato completo di interfaccia per quella coppia. Il catalogo revisionato resta il prerequisito per ampliare le sostituzioni.
 
 Nello spazio personale una sostituzione resta legata alla settimana confermata e alla compatibilità dell’alternativa. Una nuova conferma che cambia settimana o rende l’alternativa indisponibile riparte dalla scelta di base.
+
+Il fondatore ha chiesto di provare il prodotto prima di estendere il lavoro. Dal file Quota si sono presi come riferimento i passaggi tra giorno, esercizio ed esecuzione. La prima prova parte dalla scheda che l’utente segue già e la porta con sé in un file di testo. Il test copre il cambio di una riga e il recupero di scheda e spunte dopo la riapertura.

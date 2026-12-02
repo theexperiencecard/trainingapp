@@ -405,3 +405,7 @@ Il percorso iniziale da provare è il questionario a domanda singola con ritorno
 La pagina personale del questionario mostra subito la settimana compatibile. Nei casi F03/F04 il controllo sulla riga della panca cambia quel movimento nella sola giornata scelta. La spiegazione precede la conferma, il ripristino riporta alla panca. La stima M1 resta aperta. Per gli altri esercizi serve la revisione delle alternative. La prova del pacchetto ZIP copre il profilo domestico, il cambio del vincolo sul pavimento e il confronto tra le due giornate per la sostituzione in palestra.
 
 Nello spazio personale il cambio si conserva anche dopo aver confermato nuove risposte, se la settimana di esempio e l’idoneità della M1 coincidono. Se la macchina diventa incompatibile, la scelta viene scartata. La ricarica azzera la prova.
+
+## Prova personale a partire da Quota · 2 dicembre 2026
+
+Il fondatore ha chiesto una prova anticipata su cui dare feedback. Dall’HTML aggiornato di Quota si riprendono il selettore della settimana, gli esercizi del giorno in ordine e la registrazione di ciò che si è svolto. La prova apre una scheda da compilare con esercizi e serie già scelti dall’utente. Il cambio agisce su una sola riga. Scheda e spunte viaggiano in un file Markdown che si scarica e si riapre nell’app. Il documento 29 resta il punto d’ingresso per le decisioni sulla generazione automatica.
