@@ -388,10 +388,36 @@ async function verify() {
     const muscleRows = (await snapshot(page)).sets.filter(set => !beforeMuscle.sets.some(old => old.id === set.id));
     assert.deepEqual(muscleRows.sort((a,b) => a.position - b.position).map(set => set.exercise),
       ['bench', 'machine', 'goblet', 'goblet', 'row', 'row', 'cable']);
+    await button(activeSession, weekLabels.closeSession).click();
+    const plannedPresses = choice(week, weekLabels.pressForDay);
+    await plannedPresses.nth(1).selectOption('machine');
+    await expect(plannedPresses.first()).toHaveValue('bench');
+    const dayB = week.getByRole('region', { name: new RegExp(weekLabels.dayB) });
+    await expect(dayB).toContainText(demo.machineMovement);
+    await expect(dayB.getByRole('listitem').first()).toContainText(weekLabels.machine);
+    await startSession.nth(1).click();
+    const beforeChangedDay = (await snapshot(page)).sets;
+    for (const reps of ['9', '8']) {
+      await expect(activeSession.locator('form strong')).toHaveText(it.machine);
+      await expect(field(activeSession, it.kg)).toHaveValue('');
+      await expect(field(activeSession, it.reps)).toHaveValue('');
+      await field(activeSession, it.kg).fill('18');
+      await field(activeSession, it.reps).fill(reps);
+      await button(activeSession, it.add).click();
+    }
+    await button(activeSession, weekLabels.endEarly).click();
+    await expect(activeSession).toContainText('306 kg');
+    await button(activeSession, weekLabels.closeSession).click();
+    await plannedPresses.nth(1).selectOption('bench');
+    await expect(dayB.getByRole('listitem').first()).toContainText(weekLabels.bench);
+    const changedDayRows = (await snapshot(page)).sets.filter(set => !beforeChangedDay.some(old => old.id === set.id));
+    assert.deepEqual(changedDayRows.sort((a,b) => a.position - b.position).map(set => [set.exercise, set.kg, set.reps]),
+      [['machine', 18, 9], ['machine', 18, 8]]);
+    console.log('OK day B can change both planned sets and restore bench without rewriting M1 history');
     await page.reload();
-    await expect(history(page)).toHaveCount(21);
+    await expect(history(page)).toHaveCount(23);
     const existingIds = new Set(beforeSession.sets.map(set => set.id));
-    const newSession = (await snapshot(page)).sets.filter(set => !existingIds.has(set.id) && !muscleRows.some(row => row.id === set.id));
+    const newSession = (await snapshot(page)).sets.filter(set => !existingIds.has(set.id) && ![...muscleRows, ...changedDayRows].some(row => row.id === set.id));
     assert.deepEqual(newSession.sort((a, b) => a.position - b.position).map(set => [set.exercise, set.kg, set.reps]), [
       ['bench', 40, 8], ['machine', 25, 10], ['goblet', 16, 10], ['goblet', 16, 9], ['row', 20, 12], ['row', 20, 11],
     ]);
@@ -400,12 +426,12 @@ async function verify() {
     await page.clock.setFixedTime(new Date('2031-01-08T12:00:00Z'));
     await choice(journal(page), it.exercise).selectOption('trapBar');
     await button(journal(page), it.add).click();
-    await expect(history(page)).toHaveCount(22);
+    await expect(history(page)).toHaveCount(24);
     await choice(journal(page), it.week).selectOption('2031-01-06');
     await expect(history(page)).toHaveCount(1);
     await expect(page.locator('.journal-chart')).toContainText('400 kg');
     await choice(journal(page), it.week).selectOption('');
-    await expect(history(page)).toHaveCount(22);
+    await expect(history(page)).toHaveCount(24);
     console.log('OK selecting a journal week filters both recorded sets and the equipment chart');
 
     for (const locale of ['de', 'en', 'it']) {

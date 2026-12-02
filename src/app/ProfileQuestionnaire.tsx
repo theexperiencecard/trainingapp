@@ -1,5 +1,6 @@
 import type { PlanProfile } from '../core/planSelection';
 import { useEffect, useId, useRef, useState } from 'react';
+import { demoText } from '../locales/sessions';
 import type { Locale } from '../locales/messages';
 import de from '../locales/profile-de.json';
 import en from '../locales/profile-en.json';
@@ -95,7 +96,7 @@ export function ProfileQuestionnaire({ locale, onReview, activeSession, onStart,
                 <dd>{text[comparison.machine]}</dd>
               </dl>
               {comparison.bench === 'checkEquipment' || comparison.machine === 'checkEquipment' ? (
-                <p>{comparison.goal === 'strength' ? text.compareStrength : text.compareMuscle}</p>
+                <p>{demoText[locale][comparison.goal === 'strength' ? 'machineTradeoff' : 'machineMovement']}</p>
               ) : (
                 <p>{text.noPressMatch}</p>
               )}

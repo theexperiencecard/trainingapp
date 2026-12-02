@@ -17,7 +17,7 @@ type Choice = 'keepBench' | 'today' | 'alsoThursday';
 
 const choices: readonly Choice[] = ['keepBench', 'today', 'alsoThursday'];
 
-type DemoRun = { day: string; first: PressExercise; canSwitch: boolean };
+type DemoRun = { day: string; first: PressExercise; canSwitch: boolean; benchGoal: boolean };
 
 type LoggedSet = Pick<JournalSet, 'id' | 'day' | 'status' | 'kg' | 'reps' | 'rir'> & { exercise: PressExercise };
 
@@ -72,7 +72,7 @@ export function SessionDemo({ locale, profile, journal }: { locale: Locale; prof
     if (!firstAvailable || !fitsBudget) return;
     setLogged([]);
     setChoice('keepBench');
-    setRun({ day: localDate(new Date()), first: firstAvailable, canSwitch });
+    setRun({ day: localDate(new Date()), first: firstAvailable, canSwitch, benchGoal: profile?.goal === 'strength' });
   }
 
   return (
@@ -113,10 +113,7 @@ export function SessionDemo({ locale, profile, journal }: { locale: Locale; prof
                 )}
                 <div aria-live="polite">
                   {run.canSwitch && current === 'machine' && (
-                    <>
-                      <p>{text.machineMovement}</p>
-                      <p>{text.machineTradeoff}</p>
-                    </>
+                    <p>{run.benchGoal ? text.machineTradeoff : text.machineMovement}</p>
                   )}
                 </div>
               </>

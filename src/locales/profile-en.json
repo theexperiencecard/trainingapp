@@ -58,8 +58,6 @@
   "checkEquipment": "Equipment category selected. Check the specific setup before choosing.",
   "equipmentMissing": "Your answers do not list the equipment this exercise needs.",
   "excludedByPreference": "You indicated that you prefer to avoid this movement.",
-  "compareStrength": "Practising the barbell bench press matters if you want to improve that specific lift. The chest press follows a guided path. Loads and logs are tracked separately.",
-  "compareMuscle": "Both options can train the chest. The chest press guides the path. With a barbell, you control the path and stabilise the load. Loads and logs are tracked separately.",
   "noPressMatch": "Your answers rule out both options. A plan would need other suitable variants.",
   "strengthFocus": "Which movement would you like to get stronger at?",
   "muscleFocus": "Which muscle group would you like to prioritise?",
@@ -78,7 +76,7 @@
   "stepProgress": "Step {step} of 3",
   "back": "Back",
   "next": "Continue",
-  "floorAccess": "Can you and do you want to use the floor for the glute bridge and dead bug?",
+  "floorAccess": "Can you and would you like to lie on the floor and get back up for the two example movements?",
   "floorYes": "Yes",
   "floorNo": "No",
   "floorUnsure": "I’m unsure"

@@ -15,10 +15,10 @@ Anteprima interna in italiano, tedesco e inglese. Contiene un diario persistente
 
 La shell offline di produzione richiede una prima apertura online su HTTPS o localhost. Per lo sviluppo usa `npm run dev`. Gli eventuali dati della prima anteprima della PR #1 sono consultabili nello stesso browser e sulla stessa origine, in uno storico separato in sola lettura.
 
-## Anteprima pubblicata su GitHub Pages
+## Stato dell’anteprima su GitHub Pages
 
-L’app compilata è disponibile su [GitHub Pages](https://theexperiencecard.github.io/trainingapp/).
-Per aggiornarla, con **Settings → Pages → Source** impostato su **GitHub Actions**, avvia **Actions → Publish app to GitHub Pages → Run workflow** sul ramo `main`. Il workflow verifica il codice e pubblica la cartella `dist`. Salva il collegamento dalla pagina dell’app in Safari per usare la schermata Home.
+Verifica del 2 dicembre 2026. [GitHub Pages](https://theexperiencecard.github.io/trainingapp/) serve il sorgente di `main` e la richiesta a `/src/main.tsx` restituisce 404. Per provare oggi l’app usa la build locale descritta sopra.
+Per una futura pubblicazione autorizzata, con **Settings → Pages → Source** impostato su **GitHub Actions**, avvia **Actions → Publish app to GitHub Pages → Run workflow** sul ramo `main`. Il workflow verifica il codice e pubblica la cartella `dist`. Salva il collegamento dalla pagina dell’app in Safari per usare la schermata Home.
 
 ## Anteprima sul telefono da GitHub
 

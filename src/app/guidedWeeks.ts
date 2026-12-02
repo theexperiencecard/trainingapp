@@ -1,4 +1,4 @@
-import type { Exercise } from '../core/sampleExercises';
+import type { Exercise, PressExercise } from '../core/sampleExercises';
 
 type ExampleBlock = { exercise: Exercise; repetitions: readonly (number | null)[]; exampleKg?: number | null };
 
@@ -66,7 +66,15 @@ export const guidedWeeks = {
   generalWeek: familiarDays, aerobicEntryWeek: entryDays, aerobicWeek: familiarDays,
 };
 export type GuidedWeek = keyof typeof guidedWeeks;
-export type SessionChoice = { week: GuidedWeek; day: ExampleDayIndex };
+export type SessionChoice = { week: GuidedWeek; day: ExampleDayIndex; press?: PressExercise };
+
+export function dayForSession({ week, day, press }: SessionChoice): ExampleDay {
+  const planned: ExampleDay = guidedWeeks[week][day];
+  if (press !== 'machine') return planned;
+  return { ...planned, blocks: planned.blocks.map(block => block.exercise === 'bench'
+    ? { exercise: 'machine', repetitions: block.repetitions.map(() => null), exampleKg: null }
+    : block) };
+}
 
 export function dayHeadingId({ week, day }: SessionChoice) {
   return `example-${week}-day-${day}`;

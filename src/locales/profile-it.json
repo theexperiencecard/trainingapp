@@ -58,8 +58,6 @@
   "checkEquipment": "Attrezzatura indicata. Per la scelta serve verificare la postazione precisa.",
   "equipmentMissing": "L’attrezzatura necessaria non risulta tra le tue risposte.",
   "excludedByPreference": "Hai indicato che preferisci evitare questo movimento.",
-  "compareStrength": "Per migliorare proprio nella panca con bilanciere, la pratica di quel gesto conta. La chest press usa una traiettoria guidata. I carichi e lo storico restano separati.",
-  "compareMuscle": "Entrambe possono allenare il petto. La chest press guida la traiettoria. Il bilanciere richiede di controllare la traiettoria e stabilizzare il carico. I carichi e lo storico restano separati.",
   "noPressMatch": "Con le tue risposte nessuna delle due è una candidata. Per una proposta servono altre varianti compatibili.",
   "strengthFocus": "In quale movimento vuoi diventare più forte?",
   "muscleFocus": "Quale gruppo muscolare vuoi privilegiare?",
@@ -78,7 +76,7 @@
   "stepProgress": "Passaggio {step} di 3",
   "back": "Indietro",
   "next": "Continua",
-  "floorAccess": "Puoi e vuoi lavorare a terra per il ponte glutei e il dead bug?",
+  "floorAccess": "Puoi e vuoi sdraiarti a terra e rialzarti per i due movimenti dell’esempio?",
   "floorYes": "Sì",
   "floorNo": "No",
   "floorUnsure": "Non ne sono sicuro"

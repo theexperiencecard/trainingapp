@@ -9,7 +9,7 @@ import { weekText, demoText } from '../locales/sessions';
 import { WorkoutTimer } from './WorkoutTimer';
 import { GuidedSetForm } from './GuidedSetForm';
 import type { LocalJournalState } from './journalUpdates';
-import { guidedWeeks, mixedWalkMinutes, type ExampleDay, type SessionChoice } from './guidedWeeks';
+import { dayForSession, mixedWalkMinutes, type SessionChoice } from './guidedWeeks';
 import { useGuidedSetRecorder } from './useGuidedSetRecorder';
 
 type Props = {
@@ -26,7 +26,7 @@ export function WeekExampleSession({ choice, budgetMinutes, allowMachine, locale
   const demo = demoText[locale];
   const { day, week } = choice;
   const mixed = week !== 'strengthWeek' && week !== 'muscleWeek' && week !== 'homeFloorWeek';
-  const session: ExampleDay = guidedWeeks[week][day];
+  const session = dayForSession(choice);
   const [budget] = useState(budgetMinutes);
   const steps = session.blocks.flatMap(({ exercise, repetitions, exampleKg }) =>
     repetitions.map(reps => ({ exercise, reps, exampleKg })),
@@ -64,7 +64,7 @@ export function WeekExampleSession({ choice, budgetMinutes, allowMachine, locale
       {mixed && <p>{text.walk.replace('{minutes}', String(mixedWalkMinutes))} <a href="#walk-entry-heading">{journalText[locale].walkLink}</a></p>}
       {current && exercise ? (
         <>
-          <p>{text.guidedNotice} · {minutes.toLocaleString(locale)} min</p>
+          <p>{text.guidedNotice} · {choice.press === 'machine' ? text.baseDuration.replace('{minutes}', session.minutes.toLocaleString(locale)) : minutes.toLocaleString(locale) + ' min'}</p>
           <p>{text.setProgress.replace('{current}', String(count + 1)).replace('{total}', String(total))}</p>
           {count > 0 && <WorkoutTimer locale={locale} inline />}
           {canSwitch && (

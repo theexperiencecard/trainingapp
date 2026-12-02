@@ -53,9 +53,13 @@
   "finishOpenSession": "Chiudi la seduta aperta per sceglierne un’altra.",
   "partialSummary": "Riepilogo delle serie salvate",
   "homeFloorWeek": "Per il tuo obiettivo di forma generale puoi provare nel diario la parte a terra delle due sedute. Manca ancora una scheda completa verificata per chi inizia a casa senza attrezzi.",
-  "homeFloorSetup": "Simulazione con dati fittizi. La stima comprende preparazione e cambio di movimento. Nessun minuto di cammino è previsto o registrato in automatico.",
+  "homeFloorSetup": "Simulazione con dati fittizi. La stima comprende preparazione e cambio di movimento. Il catalogo non ha ancora alternative verificate per questi due movimenti. Il cammino resta da valutare.",
   "homeFirst": "Prova a registrare ripetizioni inventate per il ponte e ripetizioni per lato per il dead bug. Puoi lasciare vuoto il margine di ripetizioni.",
   "homeSecond": "Ritrovi l’ultima serie salvata per ciascun movimento. Inserisci il nuovo riscontro della prova senza aumenti automatici.",
   "floorNeeded": "Per aprire l’esempio serve sapere se puoi e vuoi lavorare a terra.",
-  "floorUnavailable": "Entrambi i movimenti dell’esempio richiedono il pavimento. Per il tuo obiettivo manca una variante verificata senza lavoro a terra."
+  "floorUnavailable": "Entrambi i movimenti dell’esempio richiedono il pavimento. Per il tuo obiettivo manca una variante verificata senza lavoro a terra.",
+  "pressForDay": "Spinta per questa seduta",
+  "familiarMachine": "Chest press M1 disponibile e familiare",
+  "pressScope": "Puoi cambiare le due serie di panca di ciascuna giornata e ripristinarle qui. Le scelte valgono per questa anteprima. Le serie già salvate restano nel diario.",
+  "baseDuration": "{minutes} min con la panca, tempo con M1 da verificare"
 }
