@@ -1,11 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
 import { messages, type Locale } from '../locales/messages';
 import { profileText } from './trainingText';
-import { emptyManualWeek, exportManualWeek, importManualWeek, type ManualExercise } from './manualWeek';
+import { emptyManualWeek, exportManualWeek, importManualWeek, type ManualExercise, type ManualWeek } from './manualWeek';
+
+const draftKey = 'trainingapp.manual-week';
+type StorageMessage = '' | 'pilotStorageUnavailable' | 'pilotStorageConflict';
+
+function readDraft(): { week: ManualWeek; saved: string | null; message: StorageMessage } {
+  try {
+    const saved = localStorage.getItem(draftKey);
+    if (saved === null) return { week: emptyManualWeek(), saved, message: '' };
+    const week = importManualWeek(saved);
+    if (week) return { week, saved, message: '' };
+  } catch {
+    // The exported Markdown still works when browser storage is unavailable.
+  }
+  return { week: emptyManualWeek(), saved: null, message: 'pilotStorageUnavailable' };
+}
 
 export function ManualPilot({ locale = 'it' }: { locale?: Locale }) {
   const [language, setLanguage] = useState(locale);
-  const [week, setWeek] = useState(emptyManualWeek);
+  const [{ week: initialWeek, saved, message: initialStorageMessage }] = useState(readDraft);
+  const [week, setWeek] = useState(initialWeek);
+  const [storageMessage, setStorageMessage] = useState(initialStorageMessage);
+  const lastSaved = useRef(saved);
   const [day, setDay] = useState(() => (new Date().getDay() + 6) % 7);
   const [newExercise, setNewExercise] = useState('');
   const [editing, setEditing] = useState<number | null>(null);
@@ -23,10 +41,33 @@ export function ManualPilot({ locale = 'it' }: { locale?: Locale }) {
   const days = week.map((_, index) => weekday.format(new Date(Date.UTC(2026, 10, 30 + index))));
   const exercises = week[day]!;
   const hasPlan = week.some(items => items.length > 0);
+  const hasCompleted = week.some(items => items.some(item => item.done));
+
+  function saveWeek(next: ManualWeek) {
+    version.current++;
+    setWeek(next);
+    try {
+      if (localStorage.getItem(draftKey) !== lastSaved.current) {
+        setStorageMessage('pilotStorageConflict');
+        return;
+      }
+      const markdown = exportManualWeek(next);
+      localStorage.setItem(draftKey, markdown);
+      lastSaved.current = markdown;
+      setStorageMessage('');
+    } catch {
+      setStorageMessage('pilotStorageUnavailable');
+    }
+  }
 
   function updateDay(update: (items: ManualExercise[]) => ManualExercise[]) {
-    version.current++;
-    setWeek(current => current.map((items, index) => index === day ? update(items) : items));
+    saveWeek(week.map((items, index) => index === day ? update(items) : items));
+    setMessage('');
+  }
+
+  function startNewWeek() {
+    if (!window.confirm(t.pilotNewWeekConfirm)) return;
+    saveWeek(week.map(items => items.map(item => ({ ...item, done: false }))));
     setMessage('');
   }
 
@@ -46,7 +87,7 @@ export function ManualPilot({ locale = 'it' }: { locale?: Locale }) {
       const imported = importManualWeek(await file.text());
       if (!imported) { setMessage('pilotBadFile'); return; }
       if ((hasPlan || version.current !== revision) && !window.confirm(t.pilotReplace)) return;
-      setWeek(imported);
+      saveWeek(imported);
       setEditing(null);
       setNewExercise('');
       setMessage('pilotLoaded');
@@ -123,7 +164,10 @@ export function ManualPilot({ locale = 'it' }: { locale?: Locale }) {
           if (file) void load(file);
         }} />
       </div>
-      <p className="pilot-save-hint">{t.pilotSaveHint}</p>
+      {hasCompleted && <button className="quiet" type="button" onClick={startNewWeek}>{t.pilotNewWeek}</button>}
+      {storageMessage
+        ? <p className="pilot-save-hint" role="alert">{t[storageMessage]}</p>
+        : <p className="pilot-save-hint">{t.pilotSaveHint}</p>}
       {message && <p role={message === 'pilotBadFile' ? 'alert' : 'status'}>{t[message]}</p>}
       <a className="pilot-questionnaire" href="?view=questionnaire">{t.heading}</a>
     </section>

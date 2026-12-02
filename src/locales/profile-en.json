@@ -116,8 +116,12 @@
   "pilotCancel": "Cancel",
   "pilotDownload": "Download plan and progress",
   "pilotOpen": "Open a saved plan",
-  "pilotSaveHint": "Download your plan before closing. Next time, open the latest .md file in the app.",
+  "pilotSaveHint": "The plan and check marks are saved in this browser. You can download an .md backup.",
   "pilotBadFile": "Choose an .md file downloaded from this prototype.",
   "pilotLoaded": "Plan and progress loaded.",
-  "pilotReplace": "Open the file in place of the displayed plan?"
+  "pilotReplace": "Open the file in place of the displayed plan?",
+  "pilotStorageUnavailable": "The browser could not save the plan. Download a copy before closing.",
+  "pilotStorageConflict": "The browser copy differs from the open plan. Download these changes before reloading to see the browser copy.",
+  "pilotNewWeek": "Start a new week",
+  "pilotNewWeekConfirm": "Clear all check marks and keep the exercises?"
 }

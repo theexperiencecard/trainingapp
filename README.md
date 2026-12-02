@@ -21,7 +21,7 @@ La direzione visiva riprende la palette e i titoli condensati di *Quota*. Il fon
 
 ## Prima prova personale
 
-Per aprire direttamente la scheda manuale usa `?view=pilot` oppure genera lo ZIP con `python3 scripts/portable.py /tmp/Trainingapp-pilota.zip --pilot` dopo la build. Inserisci il programma che segui già, cambia o spunta un esercizio e scarica il file .md. Alla riapertura usa **Apri una scheda salvata**. La voce **Questionario di allenamento** rimanda al percorso già disponibile.
+Per aprire direttamente la scheda manuale usa `?view=pilot` oppure genera lo ZIP con `python3 scripts/portable.py /tmp/Trainingapp-pilota.zip --pilot` dopo la build. Inserisci il programma che segui già. Gli esercizi e le spunte si salvano nel browser. Riapri la stessa pagina o lo stesso file con lo stesso browser. **Inizia una nuova settimana** toglie le spunte e conserva gli esercizi. Puoi scaricare una copia .md e recuperarla con **Apri una scheda salvata**. La voce **Questionario di allenamento** rimanda al percorso già disponibile.
 
 ## Stato dell’anteprima su GitHub Pages
 

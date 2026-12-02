@@ -116,8 +116,12 @@
   "pilotCancel": "Annulla",
   "pilotDownload": "Scarica scheda e spunte",
   "pilotOpen": "Apri una scheda salvata",
-  "pilotSaveHint": "Prima di chiudere scarica la scheda. La prossima volta apri dall’app il file .md più recente.",
+  "pilotSaveHint": "La scheda e le spunte si salvano in questo browser. Puoi scaricarne una copia .md.",
   "pilotBadFile": "Scegli un file .md scaricato da questa prova.",
   "pilotLoaded": "Scheda e spunte caricate.",
-  "pilotReplace": "Aprire il file al posto della scheda visualizzata?"
+  "pilotReplace": "Aprire il file al posto della scheda visualizzata?",
+  "pilotStorageUnavailable": "Il browser non ha salvato la scheda. Scarica una copia prima di chiudere.",
+  "pilotStorageConflict": "La copia nel browser è diversa da quella aperta. Scarica queste modifiche prima di ricaricare per vedere la versione nel browser.",
+  "pilotNewWeek": "Inizia una nuova settimana",
+  "pilotNewWeekConfirm": "Togliere tutte le spunte e tenere gli esercizi?"
 }

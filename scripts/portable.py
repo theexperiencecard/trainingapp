@@ -41,8 +41,8 @@ if pilot:
         "3. Scegli la risposta e premi Continua. Indietro conserva la scelta.\n   Alla fine premi Entra nella mia app.\n\nLe risposte e gli appunti restano disponibili durante questa apertura.",
         "3. Scegli un giorno e inserisci gli esercizi della tua scheda.\n"
         "   Durante la seduta puoi cambiare un esercizio e spuntare quanto fatto.\n"
-        "4. Scarica la scheda prima di chiudere. Riapri index.html e importa il file .md.\n\n"
-        "Il file .md contiene scheda e spunte. Conserva la versione piu recente.",
+        "4. Riapri lo stesso index.html con lo stesso browser per ritrovare la scheda.\n\n"
+        "Il file .md e una copia di scheda e spunte. Scaricalo se il browser non salva.",
     )
 with ZipFile(sys.argv[1], 'w', compression=ZIP_DEFLATED) as package:
     package.writestr('index.html', html)

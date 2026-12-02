@@ -16,7 +16,8 @@ async function verify() {
   const folder = await mkdtemp(join(tmpdir(), 'trainingapp-pilot-'));
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   try {
-    const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+    const context = await browser.newContext({ viewport: { width: 360, height: 800 } });
+    const page = await context.newPage();
     const base = 'http://127.0.0.1:' + server.address().port;
     await page.goto(base);
     await page.context().setOffline(true);
@@ -40,12 +41,33 @@ async function verify() {
     const file = join(folder, 'scheda.md');
     await (await download).saveAs(file);
 
-    // Reopen in a fresh document and recover both scheduled days and completion marks.
+    // A second tab in the same browser context restores the local draft.
+    await page.context().setOffline(false);
+    const restored = await page.context().newPage();
+    await restored.goto(base);
+    const restoredButton = name => restored.getByRole('button', { name, exact: true });
+    await restoredButton('lunedì').click();
+    await expect(restored.getByRole('checkbox', { name: 'Chest press · 3 × 8' })).toBeVisible();
+    await expect(restored.getByRole('checkbox', { name: 'Rematore · 2 × 10' })).toBeChecked();
+    restored.once('dialog', dialog => dialog.accept());
+    await restoredButton(t.pilotNewWeek).click();
+    await expect(restored.getByRole('checkbox', { name: 'Rematore · 2 × 10' })).not.toBeChecked();
+    await restored.close();
+
+    await page.getByRole('checkbox', { name: 'Cammino · 20 min' }).check();
+    await expect(page.getByRole('alert')).toHaveText(t.pilotStorageConflict);
+    await page.reload();
+    await button('lunedì').click();
+    await expect(page.getByRole('checkbox', { name: 'Rematore · 2 × 10' })).not.toBeChecked();
+    await button('giovedì').click();
+    await expect(page.getByRole('checkbox', { name: 'Cammino · 20 min' })).not.toBeChecked();
+
+    // A separate browser context can still recover everything from the backup.
     const reopened = await browser.newPage({ viewport: { width: 360, height: 800 } });
     await reopened.goto(base);
     await reopened.context().setOffline(true);
     await reopened.locator('input[type=file]').setInputFiles(file);
-    await expect(reopened.getByRole('status')).toHaveText(t.pilotLoaded);
+    await expect(reopened.getByText(t.pilotLoaded, { exact: true })).toBeVisible();
     await reopened.getByRole('button', { name: 'lunedì', exact: true }).click();
     await expect(reopened.getByRole('checkbox', { name: 'Chest press · 3 × 8' })).toBeVisible();
     await expect(reopened.getByRole('checkbox', { name: 'Rematore · 2 × 10' })).toBeChecked();
@@ -57,11 +79,21 @@ async function verify() {
     });
     await expect(reopened.getByRole('alert')).toHaveText(t.pilotBadFile);
     await expect(reopened.getByRole('checkbox', { name: 'Cammino · 20 min' })).toBeVisible();
+    const blocked = await browser.newPage();
+    await blocked.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', { get() { throw new Error('Storage disabled'); } });
+    });
+    await blocked.goto(base);
+    await blocked.locator('.pilot-add input').fill('Mobilità · 5 min');
+    await blocked.getByRole('button', { name: t.pilotAdd, exact: true }).click();
+    await expect(blocked.getByRole('alert')).toHaveText(t.pilotStorageUnavailable);
+    await expect(blocked.getByRole('button', { name: t.pilotDownload, exact: true })).toBeEnabled();
+
     if (process.env.PILOT_SCREENSHOT_PATH) {
       await page.getByRole('button', { name: 'lunedì', exact: true }).click();
       await page.screenshot({path: process.env.PILOT_SCREENSHOT_PATH, fullPage: true});
     }
-    console.log('OK personal week, one exercise edit, check marks, offline download and reimport');
+    console.log('OK personal week, one exercise edit, check marks, local restore, fresh week, stale tab, blocked storage and backup import');
   } finally {
     await browser.close();
     server.close();

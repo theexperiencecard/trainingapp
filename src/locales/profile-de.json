@@ -116,8 +116,12 @@
   "pilotCancel": "Abbrechen",
   "pilotDownload": "Plan und Fortschritt herunterladen",
   "pilotOpen": "Gespeicherten Plan öffnen",
-  "pilotSaveHint": "Lade den Plan vor dem Schließen herunter. Öffne beim nächsten Mal die neueste MD-Datei in der App.",
+  "pilotSaveHint": "Plan und Fortschritt werden in diesem Browser gespeichert. Du kannst eine MD-Kopie herunterladen.",
   "pilotBadFile": "Wähle eine MD-Datei aus diesem Prototyp.",
   "pilotLoaded": "Plan und Fortschritt geladen.",
-  "pilotReplace": "Die Datei anstelle des angezeigten Plans öffnen?"
+  "pilotReplace": "Die Datei anstelle des angezeigten Plans öffnen?",
+  "pilotStorageUnavailable": "Der Browser konnte den Plan nicht speichern. Lade vor dem Schließen eine Kopie herunter.",
+  "pilotStorageConflict": "Die gespeicherte Kopie weicht vom geöffneten Plan ab. Lade deine Änderungen herunter, bevor du die Seite neu lädst.",
+  "pilotNewWeek": "Neue Woche beginnen",
+  "pilotNewWeekConfirm": "Alle Häkchen entfernen und die Übungen behalten?"
 }

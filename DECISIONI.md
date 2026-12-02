@@ -67,3 +67,5 @@ Il 2 dicembre la settimana è stata resa visibile nello spazio personale. Il con
 Nello spazio personale una sostituzione resta legata alla settimana confermata e alla compatibilità dell’alternativa. Una nuova conferma che cambia settimana o rende l’alternativa indisponibile riparte dalla scelta di base.
 
 Il fondatore ha chiesto di provare il prodotto prima di estendere il lavoro. Dal file Quota si sono presi come riferimento i passaggi tra giorno, esercizio ed esecuzione. La prima prova parte dalla scheda che l’utente segue già e la porta con sé in un file di testo. Il test copre il cambio di una riga e il recupero di scheda e spunte dopo la riapertura.
+
+Per il pilot locale il browser conserva una copia dello stesso Markdown esportabile. Una settimana nuova azzera le spunte e conserva la scheda. Prima di scrivere si controlla che la copia nel browser coincida con quella caricata. Quando differisce o il browser non salva, resta disponibile il download delle modifiche.

@@ -409,3 +409,5 @@ Nello spazio personale il cambio si conserva anche dopo aver confermato nuove ri
 ## Prova personale a partire da Quota · 2 dicembre 2026
 
 Il fondatore ha chiesto una prova anticipata su cui dare feedback. Dall’HTML aggiornato di Quota si riprendono il selettore della settimana, gli esercizi del giorno in ordine e la registrazione di ciò che si è svolto. La prova apre una scheda da compilare con esercizi e serie già scelti dall’utente. Il cambio agisce su una sola riga. Scheda e spunte viaggiano in un file Markdown che si scarica e si riapre nell’app. Il documento 29 resta il punto d’ingresso per le decisioni sulla generazione automatica.
+
+La prova personale ripristina la scheda e le spunte alla riapertura nello stesso browser. Usa lo stesso Markdown del file di backup. È possibile azzerare le spunte per ripetere la settimana. Il test copre anche il backup su un altro profilo browser, una scheda aperta prima di un salvataggio in un’altra scheda e la disattivazione della memoria del browser.
