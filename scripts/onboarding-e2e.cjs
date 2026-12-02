@@ -5,6 +5,7 @@ const { strict: assert } = require('node:assert');
 const { chromium, expect } = require('playwright/test');
 const t = require('../src/locales/profile-it.json');
 const w = require('../src/locales/week-it.json');
+const demo = require('../src/locales/demo-it.json');
 
 async function verify() {
   const html = await readFile(process.argv[2]);
@@ -48,7 +49,7 @@ async function verify() {
     await button(t.showNotes).click();
     await page.getByRole('textbox').fill('Preferisco il giovedì');
     await button(t.dismiss).click(); await button(t.myWeek).click();
-    await page.getByText(w.open, { exact: true }).click();
+    await expect(page.getByText(w.bridge, { exact: true }).first()).toBeVisible();
     await expect(page.locator('.space-home')).toContainText(w.bridge);
     await expect(page.getByRole('button', { name: w.startSession })).toHaveCount(0);
     await button(t.myNotes).click(); await expect(page.getByRole('textbox')).toHaveValue('Preferisco il giovedì');
@@ -60,6 +61,35 @@ async function verify() {
     await page.getByRole('combobox').selectOption('de');
     await page.emulateMedia({ colorScheme: 'dark' });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const gym = await browser.newPage({ viewport: { width: 360, height: 800 } });
+    gym.on('pageerror', error => errors.push(error.message));
+    await gym.goto(url);
+    const advance = () => gym.locator('button[type="submit"]').click();
+    const select = async (...options) => {
+      for (const option of options) await gym.getByLabel(t[option], { exact: true }).check();
+      await advance();
+    };
+    await select('muscle'); await select('chestFocus'); await select('regular');
+    await select('squat', 'press', 'row');
+    await gym.getByRole('spinbutton').fill('2'); await advance(); await select('canSpace');
+    await gym.getByRole('spinbutton').fill('30'); await advance(); await select('gym');
+    await select('barbell', 'dumbbells', 'machine'); await select('noAvoidPreference');
+
+    const first = gym.getByRole('region', { name: new RegExp(w.dayA) });
+    const second = gym.getByRole('region', { name: new RegExp(w.dayB) });
+    await second.getByText(w.changeExercise, { exact: true }).click();
+    await expect(second).toContainText(demo.machineMovement);
+    await expect(second.getByText(w.bench, { exact: true })).toBeVisible();
+    await second.getByRole('button', { name: w.applyMachine, exact: true }).click();
+    await expect(second.getByText(w.machine, { exact: true })).toBeVisible();
+    await expect(first.getByText(w.bench, { exact: true })).toBeVisible();
+    await expect(second.getByText(w.row, { exact: true })).toBeVisible();
+    await expect(second).toContainText(w.baseDuration.replace('{minutes}', '28,5'));
+    if (process.env.PLAN_SCREENSHOT_PATH) await gym.screenshot({path: process.env.PLAN_SCREENSHOT_PATH, fullPage: true});
+    await second.getByText(w.changeExercise, { exact: true }).click();
+    await second.getByRole('button', { name: w.restoreBench, exact: true }).click();
+    await expect(second.getByText(w.bench, { exact: true })).toBeVisible();
+    await gym.close();
     assert.deepEqual(errors, []);
     assert.deepEqual(resources, [url]);
     console.log('OK portable questionnaire, back, branching, validation, personal space, help, notes and offline resources');

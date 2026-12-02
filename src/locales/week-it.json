@@ -61,5 +61,10 @@
   "pressForDay": "Spinta per questa seduta",
   "familiarMachine": "Chest press M1 disponibile e familiare",
   "pressScope": "Puoi cambiare le due serie di panca di ciascuna giornata e ripristinarle qui. Le scelte valgono per questa anteprima. Le serie già salvate restano nel diario.",
-  "baseDuration": "{minutes} min con la panca, tempo con M1 da verificare"
+  "baseDuration": "{minutes} min con la panca, tempo con M1 da verificare",
+  "changeExercise": "Cambia esercizio",
+  "machineSetup": "Scegli la M1 solo se è disponibile e ti è familiare. Questa modifica riguarda un esercizio in questa giornata e mantiene il numero di serie dell’esempio.",
+  "applyMachine": "Scegli la chest press M1",
+  "restoreBench": "Ripristina la panca",
+  "catalogLimit": "Puoi cambiare gli esercizi con un’alternativa disponibile. Per gli altri movimenti il catalogo è ancora in revisione."
 }

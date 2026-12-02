@@ -61,5 +61,10 @@
   "pressForDay": "Drückübung für diese Einheit",
   "familiarMachine": "Brustpresse M1 verfügbar und vertraut",
   "pressScope": "Hier kannst du die zwei Bankdrücksätze je Einheit ändern und die Auswahl zurücksetzen. Die Auswahl gilt für diese Vorschau. Gespeicherte Sätze bleiben im Tagebuch.",
-  "baseDuration": "{minutes} Min. mit der Langhantel, Dauer an M1 noch offen"
+  "baseDuration": "{minutes} Min. mit der Langhantel, Dauer an M1 noch offen",
+  "changeExercise": "Übung ändern",
+  "machineSetup": "Wähle die M1 nur, wenn sie verfügbar und dir vertraut ist. Die Änderung betrifft diese Übung an diesem Tag. Die Satzanzahl des Beispiels bleibt gleich.",
+  "applyMachine": "Brustpresse M1 wählen",
+  "restoreBench": "Bankdrücken wiederherstellen",
+  "catalogLimit": "Du kannst Übungen ändern, für die eine Alternative verfügbar ist. Für die übrigen Übungen läuft die fachliche Prüfung noch."
 }

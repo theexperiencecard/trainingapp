@@ -81,3 +81,9 @@ body:has(.training-space) { min-height: 100vh; }
 @media (max-width: 380px) {
   .space-language span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
 }
+.plan-exercises { list-style: none; padding: 0; margin: .85rem 0 1.5rem; }
+.plan-exercises > li { padding: .8rem 1rem; border-top: 1px solid var(--line); }
+.plan-exercises > li:nth-child(odd) { background: var(--wash); }
+.exercise-name { font-weight: 700; }
+.press-edit { max-inline-size: 45ch; padding-top: .2rem; }
+.press-edit > summary { color: var(--accent); }

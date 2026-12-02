@@ -5,6 +5,7 @@ import { profileText } from './trainingText';
 import { journalText } from '../locales/journal';
 import { demoText, weekText } from '../locales/sessions';
 import type { LocalJournalState } from './journalUpdates';
+import { PressEdit } from './PressEdit';
 import { WalkingWeekProgress } from './WalkingWeekProgress';
 import { weekPreview, type ExampleEquipment } from './matchExampleWeek';
 import { dayHeadingId, dayForSession, type SessionChoice } from './guidedWeeks';
@@ -25,6 +26,10 @@ export function WeekPreview({ answers, locale, activeSession, onStart, journal, 
   const [presses, setPresses] = useState<[PressExercise, PressExercise]>(['bench', 'bench']);
   const editablePress = (week?.description === 'strengthWeek' || week?.description === 'muscleWeek') &&
     answers.equipment?.includes('machine') && !answers.avoid?.includes('avoidMachinePress');
+  function changePress(day: 0 | 1, exercise: PressExercise) {
+    setPresses(current => day === 0 ? [exercise, current[1]] : [current[0], exercise]);
+  }
+
   const openInPreview = activeSession !== null && activeSession.week === week?.description;
   const resumeLink = <a href="#week-example-heading">{text.resumeSession}</a>;
 
@@ -50,13 +55,14 @@ export function WeekPreview({ answers, locale, activeSession, onStart, journal, 
       {activeSession && !openInPreview && <p>{resumeLink}</p>}
       {week ? (
         <>
+          {!onStart && week.description !== 'homeFloorWeek' && <p>{text.review}</p>}
           <p>{!onStart && week.description === 'homeFloorWeek' ? profileText[locale].homeOverview : text[week.description]}</p>
-          <details>
+          <details open={onStart ? undefined : true}>
             <summary>{text.open}</summary>
             <p>{text[week.setup]}</p>
             {journal && week.walkMinutesPerDay > 0 && <WalkingWeekProgress locale={locale} journal={journal}
               plannedMinutes={week.walkMinutesPerDay * week.days.length} />}
-            {editablePress && <p>{text.pressScope}</p>}
+            {onStart && editablePress && <p>{text.pressScope}</p>}
             {activeSession && <p>{text.finishOpenSession}</p>}
             {week.days.map((_, index) => {
               const dayIndex = index === 0 ? 0 : 1;
@@ -71,11 +77,11 @@ export function WeekPreview({ answers, locale, activeSession, onStart, journal, 
                   <h5 id={id} tabIndex={-1}>{text[dayIndex === 0 ? 'dayA' : 'dayB']} · {choice.press === 'machine'
                     ? text.baseDuration.replace('{minutes}', day.minutes.toLocaleString(locale))
                     : day.minutes.toLocaleString(locale) + ' min'}</h5>
-                  {editablePress && <>
+                  {onStart && editablePress && <>
                     <label>{text.pressForDay}
                       <select value={choice.press ?? 'bench'} disabled={Boolean(activeSession)} onChange={event => {
                         const next = event.target.value === 'machine' ? 'machine' : 'bench';
-                        setPresses(current => dayIndex === 0 ? [next, current[1]] : [current[0], next]);
+                        changePress(dayIndex, next);
                       }}>
                         <option value="bench">{text.bench}</option>
                         <option value="machine">{text.familiarMachine}</option>
@@ -85,9 +91,16 @@ export function WeekPreview({ answers, locale, activeSession, onStart, journal, 
                   </>}
                   <p>{plannedSets(total)}</p>
                   {onStart && week.description === 'homeFloorWeek' && <p>{text[dayIndex === 0 ? 'homeFirst' : 'homeSecond']}</p>}
-                  <ol>{day.blocks.map(block => <li key={block.exercise}>
-                    <span>{text[block.exercise]}</span> · {plannedSets(block.repetitions.length)}
-                  </li>)}</ol>
+                  <ol className={onStart ? undefined : 'plan-exercises'}>{day.blocks.map((block, blockIndex) => {
+                    const original = week.days[dayIndex].blocks[blockIndex]!;
+                    return <li key={original.exercise}>
+                      <span className="exercise-name" aria-live={onStart ? undefined : 'polite'}>{text[block.exercise]}</span>
+                      {' · '}{plannedSets(block.repetitions.length)}
+                      {!onStart && editablePress && original.exercise === 'bench' && <PressEdit
+                        locale={locale} press={press} strength={week.description === 'strengthWeek'}
+                        onChange={exercise => changePress(dayIndex, exercise)} />}
+                    </li>;
+                  })}</ol>
                   {week.walkMinutesPerDay > 0 && <p>{text.walk.replace('{minutes}', String(week.walkMinutesPerDay))} {journal && <a href="#walk-entry-heading">{journalText[locale].walkLink}</a>}</p>}
                   {openInPreview && activeSession.day === dayIndex && <p>{resumeLink}</p>}
                   {onStart && !activeSession && <button type="button" onClick={() => onStart(choice)}>
@@ -96,6 +109,7 @@ export function WeekPreview({ answers, locale, activeSession, onStart, journal, 
                 </section>
               );
             })}
+            {!onStart && <p>{text.catalogLimit}</p>}
           </details>
         </>
       ) : (
@@ -104,7 +118,7 @@ export function WeekPreview({ answers, locale, activeSession, onStart, journal, 
           <ul>{reasons.map(reason => <li key={reason}>{explainReason(reason)}</li>)}</ul>
         </>
       )}
-      <p>{text.review}</p>
+      {(onStart || !week) && <p>{text.review}</p>}
     </section>
   );
 }

@@ -61,5 +61,10 @@
   "pressForDay": "Press for this session",
   "familiarMachine": "Chest press M1 available and familiar",
   "pressScope": "You can change both bench sets for each day and restore them here. Choices apply to this preview. Saved sets stay in your log.",
-  "baseDuration": "{minutes} min with the bench, M1 time still to be checked"
+  "baseDuration": "{minutes} min with the bench, M1 time still to be checked",
+  "changeExercise": "Change exercise",
+  "machineSetup": "Choose M1 only if it is available and familiar to you. The change applies to this exercise on this day and keeps the example’s set count.",
+  "applyMachine": "Choose chest press M1",
+  "restoreBench": "Restore bench press",
+  "catalogLimit": "You can change exercises that have an available alternative. The remaining movements are still under review."
 }

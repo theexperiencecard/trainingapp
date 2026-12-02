@@ -61,3 +61,5 @@ Per chi comincia a casa senza attrezzi né riferimenti, il prototipo chiede se �
 Per il cambio di entrambe le spinte di una giornata F03/F04, l’anteprima mantiene il numero di serie e chiede le misure effettive sulla M1. La durata del caso originale resta identificata come stima con la panca. Ripristinare la panca modifica solo il lavoro previsto.
 
 Il 2 dicembre il fondatore ha dato priorità al percorso questionario → app personalizzata. L’ingresso ordinario apre solo il questionario. Le funzioni dimostrative precedenti restano raggiungibili dal laboratorio tecnico. La verifica con il fondatore usa il pacchetto scaricabile.
+
+Il 2 dicembre la settimana è stata resa visibile nello spazio personale. Il controllo sulla riga riusa la coppia panca/M1 e le regole del caso dimostrativo. La prova sullo ZIP conferma un risultato completo di interfaccia per quella coppia. Il catalogo revisionato resta il prerequisito per ampliare le sostituzioni.

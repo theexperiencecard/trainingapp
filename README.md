@@ -49,6 +49,15 @@ Per una futura pubblicazione autorizzata, con **Settings → Pages → Source** 
 
 Vitest copre interfaccia e traduzioni, timer, inserimento dei numeri e volumi per giorno e attrezzo. Le prove interattive della versione compilata sono registrate nel piano.
 
+Per verificare il flusso che riceve il fondatore, usa un solo giro di controlli e prova proprio il file estratto dallo ZIP.
+
+```bash
+npm run check && npm run build
+python3 scripts/portable.py /tmp/Trainingapp.zip
+unzip -o /tmp/Trainingapp.zip -d /tmp/trainingapp-verifica
+CHROMIUM_PATH=/usr/bin/chromium node scripts/onboarding-e2e.cjs /tmp/trainingapp-verifica/index.html
+```
+
 Per ripetere la prova del diario con Playwright e Chromium già disponibili nel cloud, esegui `npm run build` e `CHROMIUM_PATH=/usr/bin/chromium node scripts/journal-e2e.cjs`. Lo script avvia un server locale e usa un profilo isolato.
 
 Le versioni sono fissate in `package.json` e `package-lock.json`. TypeScript
